@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderMarkdown } from "./markdown";
+import { parseBlocks, renderMarkdown, stripInline } from "./markdown";
 
 describe("renderMarkdown", () => {
   it("returns empty string for blank input", () => {
@@ -45,6 +45,54 @@ describe("renderMarkdown", () => {
   it("renders blockquotes and horizontal rules", () => {
     expect(renderMarkdown("> quoted")).toBe("<blockquote>quoted</blockquote>");
     expect(renderMarkdown("---")).toBe("<hr />");
+  });
+
+  /* ---- Images ------------------------------------------------------------ */
+
+  it("renders an image on its own line as a captioned figure", () => {
+    expect(renderMarkdown("![Assembly room](https://img.test/a.png)")).toBe(
+      '<figure class="rec-figure">' +
+        '<img src="https://img.test/a.png" alt="Assembly room" loading="lazy" />' +
+        "<figcaption>Assembly room</figcaption></figure>",
+    );
+  });
+
+  it("omits the caption when there is no alt text", () => {
+    expect(renderMarkdown("![](/uploads/a.png)")).toBe(
+      '<figure class="rec-figure"><img src="/uploads/a.png" alt="" loading="lazy" /></figure>',
+    );
+  });
+
+  it("renders an image inside a paragraph without leaving a stray marker", () => {
+    const out = renderMarkdown("see ![chart](https://img.test/c.png) here");
+    expect(out).toBe('<p>see <img src="https://img.test/c.png" alt="chart" loading="lazy" /> here</p>');
+  });
+
+  it("drops data: and javascript: image sources, keeping the alt text", () => {
+    // A data: URL could carry an SVG, which is markup — stricter than links.
+    expect(renderMarkdown("![x](data:image/svg+xml,<svg onload=alert(1)>)")).not.toContain("<img");
+    expect(renderMarkdown("![x](javascript:alert(1))")).not.toContain("<img");
+  });
+
+  it("cannot break out of the src or alt attributes", () => {
+    const out = renderMarkdown('![" onerror="alert(1)](https://img.test/a.png)');
+    expect(out).not.toContain('onerror="alert(1)"');
+    expect(out).toContain("&quot;");
+  });
+
+  /* ---- Blocks and plain text, shared with the PDF report ------------------ */
+
+  it("parses an image block with its source, for the PDF to fetch", () => {
+    expect(parseBlocks("![Room layout](https://img.test/a.png)")).toEqual([
+      { type: "image", alt: "Room layout", src: "https://img.test/a.png" },
+    ]);
+  });
+
+  it("strips inline markers for renderers with no formatting", () => {
+    expect(stripInline("**bold**, *italic*, `code`, [label](https://a.test)")).toBe(
+      "bold, italic, code, label",
+    );
+    expect(stripInline("![alt text](https://img.test/a.png)")).toBe("alt text");
   });
 
   /* ---- Safety: the output goes through dangerouslySetInnerHTML ------------ */

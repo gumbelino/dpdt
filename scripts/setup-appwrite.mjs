@@ -13,7 +13,7 @@
  *   APPWRITE_PROJECT_ID=... APPWRITE_API_KEY=... node scripts/setup-appwrite.mjs
  */
 
-import { Client, TablesDB, Teams, Permission, Role, TablesDBIndexType } from "node-appwrite";
+import { Client, TablesDB, Teams, Storage, Permission, Role, TablesDBIndexType } from "node-appwrite";
 import dotenv from "dotenv";
 
 // .env.local first so it wins, matching Vite's precedence.
@@ -31,7 +31,8 @@ if (!projectId || !apiKey) {
       "Create a server API key in the Appwrite console (Overview → Integrations → API keys)\n" +
       "with scopes: databases.read, databases.write, tables.read, tables.write,\n" +
       "collections.read, collections.write, attributes.read, attributes.write,\n" +
-      "indexes.read, indexes.write, documents.read, documents.write, teams.read, teams.write.\n" +
+      "indexes.read, indexes.write, documents.read, documents.write, teams.read, teams.write,\n" +
+      "buckets.read, buckets.write.\n" +
       "Then put them in .env.local (not committed).",
   );
   process.exit(1);
@@ -40,6 +41,7 @@ if (!projectId || !apiKey) {
 const client = new Client().setEndpoint(endpoint).setProject(projectId).setKey(apiKey);
 const tablesDB = new TablesDB(client);
 const teams = new Teams(client);
+const storage = new Storage(client);
 
 /** Run `fn`, ignoring the "already exists" conflict so the script can re-run. */
 async function ensure(label, fn) {
@@ -256,6 +258,20 @@ const TABLES = [
   },
 ];
 
+/**
+ * Images embedded in recommendation bodies. Public read (the wizard and the
+ * PDF report fetch them anonymously), editors-only write — the same split the
+ * knowledge-base tables use.
+ */
+const IMAGE_BUCKET = {
+  id: process.env.APPWRITE_IMAGES_BUCKET ?? "rec-images",
+  name: "Recommendation images",
+  permissions: editorWrite,
+  fileSecurity: false,
+  maximumFileSize: 5 * 1024 * 1024,
+  allowedFileExtensions: ["png", "jpg", "jpeg", "gif", "webp", "svg"],
+};
+
 /* ---- Provisioning -------------------------------------------------------- */
 
 async function createColumn(tableId, col) {
@@ -367,6 +383,21 @@ async function main() {
       );
     }
   }
+
+  console.log(`\nBucket "${IMAGE_BUCKET.id}"`);
+  await ensureExists(
+    `bucket ${IMAGE_BUCKET.id}`,
+    () => storage.getBucket({ bucketId: IMAGE_BUCKET.id }),
+    () =>
+      storage.createBucket({
+        bucketId: IMAGE_BUCKET.id,
+        name: IMAGE_BUCKET.name,
+        permissions: IMAGE_BUCKET.permissions,
+        fileSecurity: IMAGE_BUCKET.fileSecurity,
+        maximumFileSize: IMAGE_BUCKET.maximumFileSize,
+        allowedFileExtensions: IMAGE_BUCKET.allowedFileExtensions,
+      }),
+  );
 
   console.log(
     "\nDone.\n\nNext:\n" +

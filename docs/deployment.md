@@ -42,6 +42,8 @@ Add under the site's **Settings → Environment variables**:
 | `VITE_APPWRITE_ENDPOINT` | `https://fra.cloud.appwrite.io/v1` |
 | `VITE_APPWRITE_PROJECT_ID` | `delibero` |
 | `VITE_APPWRITE_DATABASE_ID` | `delibero` |
+| `VITE_APPWRITE_IMAGES_BUCKET` | `rec-images` (optional — this is the default) |
+| `VITE_APPWRITE_STORAGE_QUOTA_MB` | `2048` (optional — the storage figure shown in `/admin`) |
 
 Vite inlines these **at build time**, so changing one requires a redeploy, not just a restart.
 

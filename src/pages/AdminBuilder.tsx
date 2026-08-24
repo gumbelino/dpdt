@@ -8,6 +8,8 @@ import {
   updateRecommendation,
 } from "../lib/repo/recommendations";
 import { taggableDimensions } from "../engine/questions";
+import { bucketUsage, formatBytes, type BucketUsage } from "../lib/repo/images";
+import { isAppwriteConfigured } from "../lib/appwrite";
 import { RecForm, blankRow, parseDim, toDimensions } from "../components/RecForm";
 import { ParametersEditor } from "./ParametersEditor";
 import { QuestionsEditor } from "./QuestionsEditor";
@@ -65,6 +67,9 @@ export function AdminBuilder({
   >("recommendations");
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  // Null until the crawl finishes, and stays null if it fails — an image-quota
+  // figure is a nice-to-have and must never take the editing UI down with it.
+  const [usage, setUsage] = useState<BucketUsage | null>(null);
 
   // Every live dimension is offered when tagging; only matching ones become
   // filters, since filtering by a descriptive tag would not tell an editor
@@ -84,6 +89,24 @@ export function AdminBuilder({
   useEffect(() => {
     setRows(recommendations);
   }, [recommendations]);
+
+  // Image-bucket usage, read once per visit. Recommendation edits do not change
+  // it — only an upload does, and that happens inside the body editor — so it
+  // is not refreshed on save.
+  useEffect(() => {
+    if (!isAppwriteConfigured) return;
+    let cancelled = false;
+    bucketUsage()
+      .then((u) => {
+        if (!cancelled) setUsage(u);
+      })
+      .catch(() => {
+        /* Not worth a message: the count beside it still tells the real story. */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   /**
    * Run a write against Appwrite, surfacing failures instead of silently
@@ -237,7 +260,15 @@ export function AdminBuilder({
           <button type="button" className="btn btn-secondary" onClick={() => setAddOpen((o) => !o)} disabled={busy}>
             {addOpen ? "Close" : "+ New recommendation"}
           </button>
-          <span className="admin-count">{rows.length} total</span>
+          <span className="admin-count">
+            {rows.length} total
+            {usage && (
+              <span className="admin-storage" title={`${usage.files} image${usage.files === 1 ? "" : "s"} uploaded into recommendation bodies`}>
+                image storage: {formatBytes(usage.used)}
+                {usage.partial && "+"} / {formatBytes(usage.quota)}
+              </span>
+            )}
+          </span>
           <button type="button" className="btn btn-ghost" onClick={() => void onRefresh()} disabled={busy}>
             Reload
           </button>

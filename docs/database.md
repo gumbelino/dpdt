@@ -31,6 +31,20 @@ Admins edit all four tables at `/admin` with no deploy step.
 
 ---
 
+## `rec-images` — storage bucket
+
+Images embedded in recommendation bodies. Provisioned by `scripts/setup-appwrite.mjs` alongside the tables; capped at 5 MB per file and limited to `png, jpg, jpeg, gif, webp, svg`.
+
+Editors upload through the body editor's **Image** button rather than pasting a link, and the upload is written back into the body as an ordinary `![alt](url)` line — the stored value stays plain Markdown, and nothing else in the app has to know where the file lives.
+
+Read is public for two reasons: visitors are anonymous, and the PDF report re-fetches each image with `fetch()` to embed its bytes. That fetch is a cross-origin request to the Appwrite endpoint, so the site's domain must be registered as a Web platform (the same requirement the database reads have — see [`deployment.md`](deployment.md)). An image that cannot be fetched is skipped in the PDF, with its alt text printed in its place; the report is never lost over a broken image.
+
+Nothing deletes files. A body edited to drop an image leaves the file in the bucket, reachable by URL — treat these as public and unversioned.
+
+**Usage.** `/admin` → Recommendations shows `image storage: used / allowance` beside the row count. The used figure is summed by listing the bucket from the browser, because Appwrite's usage endpoints are server-side; the allowance is *not* read from Appwrite at all — no API exposes the plan limit to a client — so it comes from `VITE_APPWRITE_STORAGE_QUOTA_MB` and must be updated by hand if the plan changes. The listing stops after 2,000 files and marks the figure with a `+`.
+
+---
+
 ## `recommendations` — 21 rows
 
 The library of process-design recommendations.
@@ -40,7 +54,7 @@ The library of process-design recommendations.
 | `name` | string(256), required | Card title and page heading |
 | `description` | text | One-line summary, shown on cards |
 | `pros` / `cons` | text | Trade-offs, shown on cards |
-| `body` | text | Long-form Markdown, shown **only** on the recommendation's own page |
+| `body` | text | Long-form Markdown, shown **only** on the recommendation's own page. May embed images as `![alt](url)`, uploaded to the `rec-images` bucket below |
 | `size`, `level`, `mode`, `criteria`, `stage`, `principles` | string(256) | Dimension values: `any`, one value, or a comma-separated list |
 | `tags` | text | JSON map of *admin-created* dimension key → value |
 
@@ -200,6 +214,7 @@ Enforced by Appwrite server-side. The admin UI's sign-in gate is convenience onl
 | `responses` | **`team:editors` only** | create: **anyone** · update/delete: `team:editors` |
 | `contacts` | **`team:editors` only** | create: **anyone** · update/delete: `team:editors` |
 | `access_requests` | **`team:editors`** + the requester | create: **any signed-in user** · update/delete: `team:editors` |
+| `rec-images` (storage bucket) | anyone | `team:editors` |
 
 Row-level security is off everywhere except `access_requests`, where it is on so a requester can read back their own row; these table-level rules are otherwise the whole model.
 
@@ -271,6 +286,8 @@ The seed data is a **placeholder derived from the spec** and still needs review 
 | `VITE_APPWRITE_ENDPOINT` | browser | `https://fra.cloud.appwrite.io/v1` |
 | `VITE_APPWRITE_PROJECT_ID` | browser | `delibero` |
 | `VITE_APPWRITE_DATABASE_ID` | browser | `delibero` |
+| `VITE_APPWRITE_IMAGES_BUCKET` | browser | `rec-images` |
+| `VITE_APPWRITE_STORAGE_QUOTA_MB` | browser | `2048` — the plan's storage allowance, only used for the usage figure in `/admin` |
 | `APPWRITE_API_KEY` | scripts only | server key — **never** in the browser or the host's env |
 
 Vite inlines the `VITE_*` values at build time, so changing one requires a redeploy. They are not secrets: Appwrite's security comes from the table permissions above and from the project's registered Web platforms.

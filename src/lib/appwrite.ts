@@ -4,7 +4,7 @@
 // or a preview build without secrets), `isAppwriteConfigured` is false and the
 // data layer falls back to the bundled CSV. Nothing here throws at import time.
 
-import { Client, Account, TablesDB, ID, Query, Permission, Role } from "appwrite";
+import { Client, Account, TablesDB, Storage, ID, Query, Permission, Role } from "appwrite";
 
 const endpoint = import.meta.env.VITE_APPWRITE_ENDPOINT ?? "";
 const projectId = import.meta.env.VITE_APPWRITE_PROJECT_ID ?? "";
@@ -20,6 +20,12 @@ export const TABLES = {
   responses: "responses",
   contacts: "contacts",
   accessRequests: "access_requests",
+} as const;
+
+/** Storage buckets — kept in sync with scripts/setup-appwrite.mjs. */
+export const BUCKETS = {
+  /** Images embedded in recommendation bodies. Public read, editors write. */
+  recImages: import.meta.env.VITE_APPWRITE_IMAGES_BUCKET ?? "rec-images",
 } as const;
 
 /** Team whose members may edit the knowledge base. */
@@ -42,6 +48,7 @@ if (isAppwriteConfigured) {
 
 export const account = new Account(client);
 export const tables = new TablesDB(client);
+export const storage = new Storage(client);
 
 /**
  * Connectivity check against the Appwrite backend, run once at startup in dev.

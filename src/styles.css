@@ -1141,6 +1141,15 @@ a.btn:hover {
   margin-right: auto;
 }
 
+/* Secondary to the row count beside it: present for anyone who goes looking,
+   quiet enough to ignore. */
+.admin-storage {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--color-border);
+  opacity: 0.8;
+}
+
 .admin-new {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -1683,6 +1692,14 @@ a.btn:hover {
   .why-body {
     display: block !important;
   }
+  /* Keep an image and its caption on one sheet. */
+  .rec-figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .rec-body img {
+    max-height: 60vh;
+  }
 }
 
 .admin-login-switch {
@@ -1792,6 +1809,20 @@ a.btn:hover {
   padding: 14px 16px;
   min-height: 120px;
   background: var(--color-surface);
+}
+
+/* The picker is opened by the toolbar's Image button, never shown itself. */
+.richtext-file {
+  display: none;
+}
+
+.richtext-error {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--color-error);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
 
 /* ----- Recommendation detail page ----------------------------------------- */
@@ -1921,6 +1952,27 @@ a.btn:hover {
   border: none;
   border-top: 1px solid var(--color-border);
   margin: 24px 0;
+}
+
+/* An image alone on a line is rendered as a figure; its alt text is the
+   caption, so it is written once and serves screen readers and sighted
+   readers alike. */
+.rec-figure {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.rec-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.rec-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-ink-soft);
 }
 
 /* ----- Clickable recommendation cards -------------------------------------

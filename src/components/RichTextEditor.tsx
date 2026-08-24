@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { renderMarkdown } from "../engine/markdown";
+import { IMAGE_EXTENSIONS, uploadBodyImage } from "../lib/repo/images";
 
 interface Props {
   value: string;
@@ -15,10 +16,20 @@ interface Props {
  * Word without importing that document's markup, and the preview renders
  * through the same escaping path as the public page, so what an editor sees is
  * exactly what a visitor gets.
+ *
+ * Images are the one thing an editor cannot type by hand: the file is uploaded
+ * to Appwrite first, and the resulting URL is written back into the body as an
+ * ordinary `![alt](url)` line.
  */
+/** Stands in until the editor types a caption; also the image's alt text. */
+const ALT_PLACEHOLDER = "Describe this image";
+
 export function RichTextEditor({ value, onChange, rows = 12 }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   /** Wrap or prefix the current selection, then restore focus and selection. */
   function apply(kind: "bold" | "italic" | "h2" | "h3" | "link" | "list" | "quote" | "code") {
@@ -73,6 +84,39 @@ export function RichTextEditor({ value, onChange, rows = 12 }: Props) {
     }
   }
 
+  /** Insert Markdown at the caret on its own line, as a block would want. */
+  function insertBlock(markdown: string) {
+    const el = ref.current;
+    const at = el ? el.selectionStart : value.length;
+    const before = value.slice(0, at);
+    const after = value.slice(at);
+    const lead = before && !before.endsWith("\n") ? "\n\n" : "";
+    const trail = after.startsWith("\n") ? "\n" : "\n\n";
+    const next = `${before}${lead}${markdown}${trail}${after}`;
+    onChange(next);
+    // Select the alt text so the editor can type a caption straight over it.
+    const altStart = before.length + lead.length + 2;
+    queueRestore(altStart, altStart + ALT_PLACEHOLDER.length);
+  }
+
+  async function upload(file: File | undefined) {
+    if (!file) return;
+    setUploading(true);
+    setUploadError(null);
+    try {
+      const url = await uploadBodyImage(file);
+      // Alt text is also the caption, so it starts as a prompt to write one.
+      insertBlock(`![${ALT_PLACEHOLDER}](${url})`);
+      setPreview(false);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : "Upload failed.");
+    } finally {
+      setUploading(false);
+      // Clear the input so re-picking the same file fires `change` again.
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  }
+
   function queueRestore(start: number, end: number) {
     // The value change re-renders the textarea, so restore after that commit.
     requestAnimationFrame(() => {
@@ -114,12 +158,31 @@ export function RichTextEditor({ value, onChange, rows = 12 }: Props) {
         </button>
         <button
           type="button"
+          className="richtext-btn"
+          onClick={() => fileRef.current?.click()}
+          disabled={uploading}
+          title="Upload an image and insert it here"
+        >
+          {uploading ? "Uploading…" : "Image"}
+        </button>
+        <button
+          type="button"
           className={`richtext-btn richtext-preview-toggle${preview ? " richtext-btn-on" : ""}`}
           onClick={() => setPreview((p) => !p)}
         >
           {preview ? "Edit" : "Preview"}
         </button>
       </div>
+
+      <input
+        ref={fileRef}
+        type="file"
+        className="richtext-file"
+        accept={IMAGE_EXTENSIONS.map((e) => `.${e}`).join(",")}
+        onChange={(e) => void upload(e.target.files?.[0])}
+      />
+
+      {uploadError && <p className="richtext-error">{uploadError}</p>}
 
       {preview ? (
         <div

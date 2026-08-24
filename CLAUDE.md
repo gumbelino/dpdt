@@ -37,7 +37,7 @@ public/data/
 src/
   lib/
     appwrite.ts       Appwrite client, table ids, isAppwriteConfigured
-    repo/             One module per table: recommendations, dimensions, questions, parameters, responses, contacts, accessRequests; plus editors.ts (the Appwrite `editors` team)
+    repo/             One module per table: recommendations, dimensions, questions, parameters, responses, contacts, accessRequests; plus editors.ts (the Appwrite `editors` team) and images.ts (the rec-images bucket)
   styles.css          THE single global stylesheet
   types.ts            All shared TypeScript types
   data/
@@ -89,7 +89,7 @@ Stored in the `questions` table and editable at `/admin` → Questions, so this 
 
 Sign in at **`/admin`**. Anyone can create an account there, but editing requires membership of the `editors` team. Five tabs:
 
-- **Recommendations** — create/edit/delete rows. Saves to Appwrite immediately; live for everyone with no deploy. The optional **body** field takes Markdown via a toolbar editor and appears only on the recommendation's own page, never on cards.
+- **Recommendations** — create/edit/delete rows. Saves to Appwrite immediately; live for everyone with no deploy. The optional **body** field takes Markdown via a toolbar editor and appears only on the recommendation's own page, never on cards. Its **Image** button uploads a file to the `rec-images` bucket and inserts an `![alt](url)` line, so images stay plain Markdown in the stored value; the alt text doubles as the caption.
 - **Questions** — reorder, reword, retype, enable/disable, add, and delete questions, and choose which dimension supplies each one's options. A question's id is immutable once saved, because answers are stored under it. Disabling beats deleting when a question may come back: **a disabled question is a lazy delete** — outside this tab it does not exist. It is not asked, not counted in the progress bar, not shown in the sidebar, does not drive its dimension, and its matching dimension disappears from the recommendation form and filters (`src/engine/questions.ts`).
 - **Parameters** — the dimensions themselves and their allowed values.
 - **Manage admins** — the `editors` team and the queue of people asking to join it. Approving grants access immediately, via the `approve-editor` Appwrite Function: a browser SDK can only *invite* someone to a team, so the membership write happens server-side. Removing stays client-side and needs the `owner` role. `docs/admins.md` has the whole flow and the one-time console setup.
@@ -110,13 +110,17 @@ Database `delibero`
   responses        anyone create · editors team read  (one row per completed wizard run)
   contacts         anyone create · editors team read  (one row per "Request help" submission)
   access_requests  signed-in create · editors team read  (who is waiting for edit access)
+
+Bucket `rec-images`  public read · editors team write   (images embedded in bodies)
 ```
 
 **Why recommendations have no per-dimension columns.** Admins create dimensions at runtime, so a column per dimension would mean a schema migration per admin action. The six seeded dimensions keep real indexed columns (they map 1:1 to the CSV); anything an admin adds is stored in a JSON `tags` column. `src/lib/repo/recommendations.ts` merges both into `RecommendationRow.dims` on read and splits them on write, so no other file knows the difference.
 
 Every recommendation has its own page at `/recommendations/:id` (the Appwrite row id), reached by clicking a recommendation's card anywhere it appears. A signed-in editor gets an **Edit** button there and edits in place, using the same `RecForm` as `/admin`; everyone else sees a read-only page. The button is UX only — Appwrite rejects the write for anyone outside the `editors` team.
 
-**Rendering bodies.** `src/engine/markdown.ts` implements a deliberately small Markdown subset instead of pulling in a parser plus a sanitizer. It escapes input first and emits a fixed tag set, so authored content cannot inject markup; `javascript:` and `data:` URLs are dropped. Its output is the only thing passed to `dangerouslySetInnerHTML`, and the rules are covered by `markdown.test.ts`.
+**Rendering bodies.** `src/engine/markdown.ts` implements a deliberately small Markdown subset instead of pulling in a parser plus a sanitizer. It escapes input first and emits a fixed tag set, so authored content cannot inject markup; `javascript:` and `data:` URLs are dropped — for `<img src>` a `data:` URL is dropped even though links allow `mailto:`, because it could carry an SVG. Its output is the only thing passed to `dangerouslySetInnerHTML`, and the rules are covered by `markdown.test.ts`.
+
+It parses in two stages: `parseBlocks` produces block descriptors, and `renderMarkdown` turns them into HTML. The PDF report reuses `parseBlocks` (plus `stripInline`) rather than re-implementing the subset, so the page and the download can never disagree about what a body means. Body images are fetched, re-encoded through a canvas and embedded in the PDF; one that fails to load is replaced by its alt text.
 
 Responses store `answers` and `matched` as JSON strings, so changing the questionnaire never requires a schema migration.
 
