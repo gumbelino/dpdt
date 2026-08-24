@@ -5,6 +5,16 @@ function optionLabel(question: Question | undefined, value: string): string {
   return opt?.label ?? value;
 }
 
+/**
+ * The user's answer as one label per chosen value — for answers worth listing
+ * rather than running together, such as a ranked ordering. Empty for the
+ * answer shapes that are a single phrase.
+ */
+export function answerLabels(question: Question | undefined, answer: Answers[string]): string[] {
+  if (!Array.isArray(answer)) return [];
+  return answer.map((v) => optionLabel(question, v));
+}
+
 /** Render the user's answer to a question as a readable phrase. */
 export function formatAnswer(question: Question | undefined, answer: Answers[string]): string {
   if (answer == null) return "—";

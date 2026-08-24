@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Deliberation Process Design Tool \u2014 guided questionnaire that recommends deliberative process designs.",
+  "description": "Deliberation Process Design Tool — guided questionnaire that recommends deliberative process designs.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -19,6 +19,7 @@
     "@fortawesome/free-solid-svg-icons": "^7.2.0",
     "@fortawesome/react-fontawesome": "^3.3.1",
     "appwrite": "^26.2.0",
+    "jspdf": "^4.2.1",
     "papaparse": "^5.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

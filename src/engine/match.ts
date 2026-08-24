@@ -58,7 +58,7 @@ export function matchRecommendations(
     // set to "any" everywhere was not selected *because of* the answers.
     const reasons = active
       .filter(({ dim }) => (row.dims?.[dim.key] ?? "any") !== "any")
-      .map(({ dim, answer }) => `${dim.label.toLowerCase()}: ${answer}`);
+      .map(({ dim, answer }) => `${answer} (${dim.label.toLowerCase()})`);
 
     matched.push({
       row,

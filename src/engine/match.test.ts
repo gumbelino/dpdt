@@ -78,7 +78,7 @@ describe("matchRecommendations", () => {
 
   it("attributes the match only to dimensions that narrowed it", () => {
     const out = matchRecommendations([small, anySize], { participants: "small" }, [size], [q("participants", "size")]);
-    expect(out[0].matchedOn).toBe("size: small");
+    expect(out[0].matchedOn).toBe("small (size)");
     expect(out[1].matchedOn).toBe("your answers");
   });
 

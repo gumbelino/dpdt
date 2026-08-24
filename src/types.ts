@@ -165,6 +165,6 @@ export interface Editor {
 /** A recommendation matched against user answers. */
 export interface MatchedRecommendation {
   row: RecommendationRow;
-  /** Human-readable attribution, e.g. "size: small" */
+  /** Human-readable attribution, e.g. "small (size)" */
   matchedOn: string;
 }

@@ -1,5 +1,31 @@
 # Notes
 
+## 2026.08.12 Meeting with FV
+
+agenda
+
+- PNAS paper
+- delibero:
+  - done: personalized form builder, some minimal security, recommendation page
+  - tasks:
+    - create account in /admin
+    - add a new question
+    - add a new criteria
+    - add a new recommendation
+  - next: populate an example recommendation
+- DIM project:
+  - I'll reply to Dani
+
+next:
+
+- recommendation
+- create/download report: answers, recommendations
+- good to have image/plots in the recommendation body
+
+- dimensions:
+  - AI:
+  - gamification:
+
 ## 2026.07.07 Meeting with FV
 
 ### done

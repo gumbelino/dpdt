@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleQuestion } from "@fortawesome/free-solid-svg-icons";
+import { downloadReport } from "../../engine/pdf";
 import type { DimensionDef, Question, RecommendationRow } from "../../types";
 import { useWizard } from "../../state/wizardStore";
 import { matchRecommendations } from "../../engine/match";
@@ -21,6 +22,7 @@ export function Results({ recommendations, dimensions, questions }: Props) {
   const navigate = useNavigate();
   const { answers, back, reset } = useWizard();
   const [contactVisible, setContactVisible] = useState(true);
+  const [printing, setPrinting] = useState(false);
 
   const matched = matchRecommendations(
     recommendations,
@@ -49,6 +51,16 @@ export function Results({ recommendations, dimensions, questions }: Props) {
     // Intentionally runs only on first render of the results screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The PDF library is loaded on demand, so the click is briefly async.
+  async function printReport() {
+    setPrinting(true);
+    try {
+      await downloadReport(questions, answers, matched);
+    } finally {
+      setPrinting(false);
+    }
+  }
 
   return (
     <div className="results">
@@ -135,6 +147,9 @@ export function Results({ recommendations, dimensions, questions }: Props) {
           </button>
           <button type="button" className="btn btn-primary" onClick={() => navigate("/recommendations")}>
             See all recommendations
+          </button>
+          <button type="button" className="btn btn-primary" onClick={printReport} disabled={printing}>
+            {printing ? "Preparing…" : "Print report"}
           </button>
         </div>
       </div>
