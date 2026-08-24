@@ -40,8 +40,9 @@ if (missing.length) {
   process.exit(1);
 }
 
-/** Days after which a keepalive row is deleted. */
-const RETENTION_DAYS = 30;
+/** Days after which a keepalive row is deleted. Overridable to exercise the
+ * prune path without waiting a month. */
+const RETENTION_DAYS = Number(process.env.KEEPALIVE_RETENTION_DAYS ?? 30);
 
 const headers = {
   "Content-Type": "application/json",
@@ -56,8 +57,8 @@ const headers = {
  * one worked so the rest of the run does not re-probe.
  */
 const ROUTES = [
-  { rows: `/databases/${databaseId}/tables/${tableId}/rows`, idKey: "rowId" },
   { rows: `/databases/${databaseId}/collections/${tableId}/documents`, idKey: "documentId" },
+  { rows: `/databases/${databaseId}/tables/${tableId}/rows`, idKey: "rowId" },
 ];
 let route = null;
 
@@ -68,11 +69,21 @@ async function call(method, path, body) {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await res.text();
-  const json = text ? JSON.parse(text) : {};
-  if (!res.ok) {
-    const err = new Error(json.message ?? `${res.status} ${res.statusText}`);
+
+  // A missing route is answered by Appwrite's HTML error page, not by JSON, so
+  // parsing has to be allowed to fail — otherwise the SyntaxError masks the
+  // status code and the route fallback below never gets to see the 404.
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : {};
+  } catch {
+    /* non-JSON body; `json` stays null */
+  }
+
+  if (!res.ok || json === null) {
+    const err = new Error(json?.message ?? `${res.status} ${res.statusText} (non-JSON response)`);
     err.status = res.status;
-    err.type = json.type;
+    err.type = json?.type;
     throw err;
   }
   return json;
@@ -112,7 +123,10 @@ async function main() {
   const { rows = [], documents = [] } = await call("GET", `${route.rows}?queries[]=${query}`);
   const all = rows.length ? rows : documents;
 
-  const stale = all.filter((r) => Date.parse(r.$createdAt) < cutoff);
+  // Never prune the row just written: with a 30-day retention it could not
+  // match anyway, but the guard makes the run correct for any retention value
+  // rather than relying on the clock skew between here and Appwrite.
+  const stale = all.filter((r) => r.$id !== row.$id && Date.parse(r.$createdAt) < cutoff);
   for (const r of stale) {
     await call("DELETE", `${route.rows}/${r.$id}`);
   }
