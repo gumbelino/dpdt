@@ -42,6 +42,42 @@ function activeDimensions(
   return active;
 }
 
+/**
+ * The user's rankings, one per enabled `rank` question that has been answered:
+ * the dimension it ranks and a weight per value (first place = list length,
+ * last place = 1). Ranked dimensions order the results rather than filter them.
+ */
+function rankings(
+  questions: Question[],
+  answers: Record<string, unknown>,
+): { key: string; weights: Map<string, number> }[] {
+  return questions.flatMap((q) => {
+    const answer = answers[q.id];
+    if (!q.enabled || q.type !== "rank" || !q.dimension || !Array.isArray(answer)) return [];
+    const ranked = answer.filter((v): v is string => typeof v === "string");
+    return [{ key: q.dimension, weights: new Map(ranked.map((v, i) => [v, ranked.length - i])) }];
+  });
+}
+
+/**
+ * How well a row serves the user's ranked priorities: the sum of the weights of
+ * the ranked values it is tagged with. A row tagged "any" (or untagged) scores
+ * 0 — it makes no claim about any particular priority, so it must not outrank a
+ * row that explicitly supports the user's first choice.
+ */
+function priorityScore(
+  row: RecommendationRow,
+  ranks: { key: string; weights: Map<string, number> }[],
+): number {
+  let score = 0;
+  for (const { key, weights } of ranks) {
+    const value = row.dims?.[key] ?? "any";
+    if (!value || value === "any") continue;
+    for (const v of value.split(",")) score += weights.get(v.trim()) ?? 0;
+  }
+  return score;
+}
+
 export function matchRecommendations(
   rows: RecommendationRow[],
   answers: Record<string, unknown>,
@@ -49,6 +85,7 @@ export function matchRecommendations(
   questions: Question[] = [],
 ): MatchedRecommendation[] {
   const active = activeDimensions(dimensions, questions, answers);
+  const ranks = rankings(questions, answers);
   const matched: MatchedRecommendation[] = [];
 
   for (const row of rows) {
@@ -63,8 +100,11 @@ export function matchRecommendations(
     matched.push({
       row,
       matchedOn: reasons.length > 0 ? reasons.join(", ") : "your answers",
+      score: priorityScore(row, ranks),
     });
   }
 
-  return matched;
+  // Best fit to the user's priorities first. Array.prototype.sort is stable,
+  // so ties keep the incoming (alphabetical) order.
+  return matched.sort((a, b) => b.score - a.score);
 }

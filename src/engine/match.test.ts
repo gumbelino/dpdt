@@ -90,6 +90,54 @@ describe("matchRecommendations", () => {
     expect(out).toHaveLength(1);
   });
 
+  describe("ordering by ranked priorities", () => {
+    const principles: DimensionDef = { key: "principles", label: "Principles", matching: false, order: 3 };
+    const goals: Question = { ...q("priorities", "principles"), type: "rank" };
+    const ranking = ["Reflection", "Plurality", "Equality"];
+    const order = (rows: RecommendationRow[], answers: Record<string, unknown>, qs = [goals]) =>
+      matchRecommendations(rows, answers, [principles], qs).map((m) => m.row.name);
+
+    const equality = rec("Equality", { principles: "Equality" });
+    const reflection = rec("Reflection", { principles: "Reflection" });
+    const both = rec("Plurality+Equality", { principles: "Plurality,Equality" });
+    const untagged = rec("Untagged", { principles: "any" });
+
+    it("puts rows supporting higher-ranked principles first", () => {
+      // Weights: Reflection 3, Plurality 2, Equality 1.
+      expect(order([untagged, equality, reflection], { priorities: ranking }))
+        .toEqual(["Reflection", "Equality", "Untagged"]);
+    });
+
+    it("adds up every ranked principle a row supports", () => {
+      // Plurality (2) + Equality (1) = 3 beats Equality alone and ties
+      // Reflection alone; the tie keeps the incoming order.
+      expect(order([equality, both, reflection], { priorities: ranking }))
+        .toEqual(["Plurality+Equality", "Reflection", "Equality"]);
+    });
+
+    it("follows the user's ranking, not a fixed one", () => {
+      expect(order([reflection, equality], { priorities: ["Equality", "Reflection"] }))
+        .toEqual(["Equality", "Reflection"]);
+    });
+
+    it("keeps the incoming order for ties", () => {
+      const a = rec("A", { principles: "any" });
+      const b = rec("B", { principles: "any" });
+      expect(order([a, b], { priorities: ranking })).toEqual(["A", "B"]);
+    });
+
+    it("ignores a ranking question that is disabled or unanswered", () => {
+      expect(order([equality, reflection], { priorities: ranking }, [{ ...goals, enabled: false }]))
+        .toEqual(["Equality", "Reflection"]);
+      expect(order([equality, reflection], {})).toEqual(["Equality", "Reflection"]);
+    });
+
+    it("never filters on the ranked dimension", () => {
+      const other = rec("Authenticity", { principles: "Authenticity" });
+      expect(order([other], { priorities: ranking })).toEqual(["Authenticity"]);
+    });
+  });
+
   it("treats a missing dimension entry as 'any'", () => {
     const bare = rec("No dims set", {});
     expect(

@@ -1,22 +1,1372 @@
-size,level,mode,criteria,name,description,stage,principles,pros,cons
-"small,medium",any,any,any,Increase deliberation size,Increase the number of participants that can participate.,recruitment,any,"Increase the number of people, variety of ideas, and diversity of people.","Decrease depth of discussions and minimize marginalized voices."
-large,any,any,any,Break into small facilitated groups,Divide the large group into smaller facilitated groups that deliberate in parallel and report back to plenary.,deliberation,any,"Preserves depth of discussion at scale and keeps every voice heard.","Requires many trained facilitators and coordination overhead."
-"small,medium",any,any,any,Deepen the deliberation,"Add more time, expert input, and structured discussion so participants can reason carefully.",deliberation,any,"Produces more considered, higher-quality recommendations.","Slower, more demanding for participants, and reaches fewer people."
-any,inform,any,any,Build a balanced information campaign,"Provide clear, objective materials so the public understands the issue before engaging.",learning,any,"Raises public understanding and sets a shared factual baseline.","One-way communication gives participants little influence over outcomes."
-any,consult,any,any,Run structured feedback rounds,"Gather public input through surveys, comment periods, and targeted consultations.",consultation,any,"Efficient way to collect broad input and surface concerns early.","Feedback may not shape final decisions, risking consultation fatigue."
-any,involve,any,any,Establish ongoing working groups,Work directly with participants over multiple sessions so their concerns are consistently considered.,deliberation,any,"Builds trust and ensures public aspirations are understood throughout.","Time-intensive and demands sustained commitment from participants and staff."
-any,collaborate,any,any,Co-design with a stakeholder panel,Partner with participants to jointly develop alternatives and a preferred solution.,design,any,"Shared ownership improves legitimacy and the quality of proposals.","Consensus-building is slow and can be dominated by organized interests."
-any,empower,any,any,Delegate decision authority,Place final decision-making power directly in the hands of participants.,decision,any,"Maximizes legitimacy and public buy-in for the outcome.","High political risk and requires institutional commitment to honor the result."
-any,any,online,any,Adopt an online deliberation platform,"Use a digital platform to host discussion, voting, and proposal-building remotely.",deliberation,any,"Low cost, wide reach, and flexible participation across locations and schedules.","Excludes those with poor digital access and can reduce discussion depth."
-any,any,face-to-face,any,Host in-person deliberation events,Bring participants together physically for facilitated discussion.,deliberation,any,"Richer dialogue, stronger relationships, and higher-quality deliberation.","Higher cost and logistics limit reach and exclude those who cannot travel."
-any,any,hybrid,any,Combine in-person and online participation,Blend physical events with digital channels so people can join whichever way suits them.,deliberation,any,"Balances reach with depth and widens who can take part.","More complex to run and requires equitable integration of both channels."
-any,any,any,self-selection,Launch an open call for participants,Invite anyone interested to take part through a low-barrier open sign-up.,recruitment,any,"Broad reach, low cost, and strong sense of openness.","Self-selection skews toward the already-engaged and less representative groups."
-any,any,any,self-selection,Add representativeness safeguards,Layer targeted outreach and quotas on top of open recruitment to correct for skew.,recruitment,any,"Keeps the process open while improving demographic balance.","Adds recruitment effort and cannot fully match random selection."
-any,any,any,sortition,Recruit by civic lottery,Select participants through stratified random sampling to mirror the wider population.,recruitment,any,"Produces a demographically representative mini-public with high legitimacy.","Costly to recruit and incentivize, and reaches only a small number of people."
-large,empower,any,sortition,Convene a Citizens' Assembly,"Assemble a large, randomly selected body empowered to deliberate and issue binding recommendations.",decision,any,"Gold-standard for legitimacy, representativeness, and considered judgment.","Expensive, lengthy, and demanding to organize and sustain."
-"small,medium",empower,face-to-face,sortition,Run a Citizens' Jury,Convene a small randomly selected panel that hears evidence and deliberates to a verdict.,deliberation,any,"Deep, high-quality deliberation with a representative small group.","Very small sample limits reach and statistical representativeness."
-medium,collaborate,any,sortition,Hold a Deliberative Poll,Survey a representative sample before and after informed deliberation to measure considered opinion.,evaluation,any,"Reveals how informed opinion shifts and carries scientific credibility.","Resource-heavy and requires expert facilitation and survey design."
-large,"consult,involve",online,self-selection,Run a large-scale online consultation,Crowdsource ideas and feedback from a broad self-selected public through a digital platform.,consultation,any,"Reaches large numbers cheaply and surfaces a wide range of ideas.","Prone to skew, low deliberative depth, and gaming without safeguards."
-"small,medium",involve,face-to-face,any,Facilitate deliberative workshops,Run structured in-person workshops where a small group works through the issue together.,deliberation,any,"Intimate setting fosters trust and detailed, careful discussion.","Limited scale and dependent on skilled facilitation."
-large,involve,hybrid,sortition,Scale a representative mini-public,Combine random selection with hybrid delivery to run a large yet representative deliberation.,deliberation,any,"Marries representativeness with reach across formats.","Complex logistics and higher cost to coordinate both channels."
-large,inform,online,self-selection,Mount a digital public information drive,Distribute balanced explainer content at scale through online channels.,learning,any,"Cost-effectively informs a very large audience.","Purely informational with minimal two-way engagement."
+size,level,mode,criteria,name,description,stage,principles,pros,cons,resources,body
+"small,medium",any,any,any,Increase deliberation size,Increase the number of participants that can participate.,recruitment,any,"Increase the number of people, variety of ideas, and diversity of people.",Decrease depth of discussions and minimize marginalized voices.,,"## What it is
+
+Most evidence on deliberation comes from small groups of a few dozen to a few hundred people. There are good reasons to go bigger:
+
+- **Better outcomes.** Deliberation benefits from cognitive diversity (Landemore 2013). Large or global issues such as climate, migration or technology governance involve more relevant perspectives than a small group can hold.
+- **Wider benefits.** Participants become more knowledgeable, reasonable and empathetic, but there is little evidence that these effects reach people who did not take part. More participants means more people gain them.
+- **Legitimacy.** When a small, randomly selected group shapes binding decisions, everyone else has no say (Lafont 2019). Opening the process answers that critique.
+
+## What changes as you grow
+
+Scale brings predictable tensions (Flechtner and Veri 2026):
+
+- **Quality vs. size:** fewer chances to speak, and discussion fragments.
+- **Time:** long processes exclude people with jobs and caring duties.
+- **Trust vs. anonymity:** people become usernames, and disagreement turns adversarial.
+- **Overload:** nobody can read everything.
+- **Impact:** each contribution feels smaller, so motivation drops.
+
+None of these can be removed, but each can be managed by design.
+
+## How it works
+
+1. **Decide why you are scaling:** more diverse ideas, broader legitimacy, or reaching more people. The reason shapes the design.
+2. **Grow in parallel, not in one room.** Add small groups rather than enlarging one forum (see *Small group deliberation*).
+3. **Recruit for diversity, not only numbers** (see *Add representativeness safeguards*).
+4. **Connect the groups** through synthesis and feedback loops.
+5. **Pilot at the next size up** before going much larger.
+
+## When to use it
+
+Use it when a small process works but its results lack reach or legitimacy, or when the issue affects many groups that a small panel cannot represent.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Grouping and participation monitoring** across many groups (WP4: Convokit).
+- **Clustering and summarisation** of the larger volume of input (WP4: oAMF; Jigsaw Sensemaker).
+- **Translation** to reach more language communities (WP4: LibreTranslate).
+
+**Gamification**
+
+- **Public counters and milestones** that make growth visible: ""2,000 citizens have already joined"".
+- **Collective goals** that turn a larger crowd into a shared effort.
+
+## Watch out for
+
+- **Size without diversity.** Bigger open processes often attract more of the same people.
+- **Shallow participation.** If depth collapses, you have a survey, not a deliberation.
+- **Marginalised voices drowned out** by volume. Protect them explicitly (see *Discursive stratification*).
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,any,any,any,Break into small facilitated groups,Divide the large group into smaller facilitated groups that deliberate in parallel and report back to plenary.,deliberation,any,Preserves depth of discussion at scale and keeps every voice heard.,Requires many trained facilitators and coordination overhead.,,"## What it is
+
+When a deliberation grows beyond a few dozen people, split it into small groups, each with a facilitator, that work on the same question in parallel and report back to a plenary. This is how most large deliberative events already work: even citizens' assemblies do most of their substantive work at facilitated tables and use plenaries mainly to share outputs (Curato et al. 2021). The 21st Century Town Meeting ran this format with up to 3,500 people (Lukensmeyer and Brigham 2002).
+
+This page is about **the facilitator and the report-back**: the two things that make the format work. For the wider design, including the time arithmetic and how to form groups at large scale, see *Small group deliberation*.
+
+## What a facilitator does
+
+Facilitation is what protects equality and authenticity inside a group (Kuhar et al. 2019). A good facilitator:
+
+- **opens the space:** introductions, ground rules, and a clear statement of what the group is asked to produce;
+- **balances voices:** invites quieter people in and gently limits those who dominate;
+- **keeps the reasoning visible:** asks ""why?"" and ""what would change your mind?"", and names disagreements rather than smoothing them over;
+- **protects time for reflection** before the group decides anything;
+- **records faithfully:** the group's reasoning and its disagreements, not just its conclusion.
+
+## How it works
+
+1. **Size the groups** at 5–25 people; 8–12 works well for one facilitator.
+2. **Recruit and train facilitators.** Give them a short shared script, the ground rules, and practice with difficult moments: domination, hostility, silence.
+3. **Run the same agenda in every group:** problem definition → open discussion → self-reflection → collective decision.
+4. **Use a common report-back template:** main agreement, alternative positions, open questions, minority views.
+5. **Report back to plenary.** Rotate the group's spokesperson, and let a meta-panel or synthesis team compare results across groups.
+6. **Return the synthesis to the groups**, so each can check that its reasoning is represented.
+
+## When to use it
+
+Use it whenever the deliberation is too large for everyone to talk to everyone, whether face-to-face, online or hybrid. The trade-off is staffing: you need one trained facilitator per group, or a mix of human facilitators and automated support (see *Automated moderation*).
+
+## How AI and gamification can help
+
+**AI**
+
+- **Facilitator dashboards** showing speaking time and participation balance in each group (AI4Deliberation WP4: conversational analytics with Convokit).
+- **Note-taking and transcription**, so facilitators can concentrate on the people (WP4: Whisper/dembrane transcription stack).
+- **Draft report-backs** from the group's notes, which the facilitator corrects before sharing.
+- **Cross-group synthesis** of all report-backs (WP4: Jigsaw Sensemaker for common-ground and difference summaries).
+- **Live translation** for mixed-language tables (WP4: LibreTranslate).
+
+**Gamification**
+
+- **Group progress meters** through the agenda.
+- **Cooperative milestones:** ""Every table has heard at least one counter-argument"".
+- **A collective completion marker:** ""All 48 groups have delivered their recommendations"".
+
+## Watch out for
+
+- **Facilitators who steer.** A facilitator who pushes their own view damages authenticity. Train for neutrality and rotate facilitators across groups.
+- **Report-backs that flatten.** A one-minute plenary slot tends to keep only the majority view. Insist on the minority-views section.
+- **Plenaries that become debates.** The loudest spokespeople dominate. Keep plenaries for sharing, and leave deliberation in the groups.
+- **Uneven quality.** Ten good facilitators and two weak ones produce unequal groups. Pair new facilitators with experienced ones.
+- **Cross-group synthesis overriding local framing.** Every group must recognise its own reasoning in the final picture.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+"small,medium",any,any,any,Deepen the deliberation,"Add more time, expert input, and structured discussion so participants can reason carefully.",deliberation,any,"Produces more considered, higher-quality recommendations.","Slower, more demanding for participants, and reaches fewer people.",,"## What it is
+
+Deliberative depth means participants actually weigh competing arguments, reconsider their own views and reach reasoned judgements. Research on how deliberation happens shows that this depends on enabling conditions: enough time, balanced information, good facilitation, and a setting where changing one's mind feels safe (Niemeyer et al. 2024). Deepening a deliberation means investing in those conditions.
+
+## How it works
+
+1. **Add time,** spread over several sessions rather than one long day. Citizens' assemblies typically involve 20–40 hours over several weekends.
+2. **Provide balanced expert input:** experts and stakeholders from different sides, with time for participants to question them.
+3. **Use structured discussion:** problem definition, open discussion, self-reflection, and only then decision.
+4. **Build in reflection pauses** between exchange and decision, e.g. ""What has changed in your thinking?""
+5. **Invest in facilitation** that balances voices and keeps reasoning visible.
+6. **Build trust first** with group-building activities (see *Gamified group-building*).
+
+## When to use it
+
+Use it for contested or complex questions, when you need considered recommendations rather than quick opinions, and when you can commit the time and budget. It suits small and medium groups; at large scale, deepen within small groups (see *Small group deliberation*).
+
+## How AI and gamification can help
+
+**AI**
+
+- **Plain-language summaries** of expert material, reviewed by humans (WP4: LLM pipelines such as Claude 4 Sonnet, Mistral Large and LLaMA 3.3 70B).
+- **Reflection prompts** that compare a participant's starting view with their group's reasoning (see *Reflection chatbot*).
+- **Argument maps** that show the structure of the debate (WP4: oAMF).
+
+**Gamification**
+
+- **Reflection checkpoints** and ""your view vs. group view"" cards.
+- **Learning gamification** (quizzes, scenarios) for the information phase.
+
+## Watch out for
+
+- **Time privilege.** Long processes exclude people with less free time. Compensate participants and offer flexible formats.
+- **Expert dominance.** If experts talk too much, participants defer instead of reasoning. Keep expert input short and question-led.
+- **Fatigue.** More sessions mean more drop-out. Keep each one purposeful.
+- **Reaching fewer people.** Depth costs breadth. Communicate results widely so the depth benefits more than the participants.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,inform,any,any,Build a balanced information campaign,"Provide clear, objective materials so the public understands the issue before engaging.",learning,any,Raises public understanding and sets a shared factual baseline.,One-way communication gives participants little influence over outcomes.,,"## What it is
+
+At the *Inform* level of public participation, the promise is to provide balanced, objective information that helps the public understand the issue, the alternatives and the solutions. An information campaign does exactly that. It is also the foundation of every higher level: people can only consult, collaborate or decide well if they first understand.
+
+A well-known example is the **Oregon Citizens' Initiative Review**: a small, randomly selected panel studies a ballot measure for several days and writes a one-page statement that goes into the official voters' pamphlet. Studies found that reading it increased voters' knowledge (Már and Gastil 2020; Gastil et al. 2023).
+
+## How it works
+
+1. **Map the perspectives** on the issue, including facts, values and arguments from several sides.
+2. **Write balanced content** with input from experts and stakeholders who disagree, and have it reviewed by people from different sides.
+3. **Layer it:** a short overview first, with optional deep dives.
+4. **Make it multimodal:** short briefs, FAQs, 2–3 minute explainer videos, audio, and infographics or timelines, so people can choose a format.
+5. **Distribute it where people already are:** local media, community organisations, libraries, social media.
+6. **Show uncertainty.** Mark what is contested and what is not known.
+7. **Evaluate** what people understood, not just how many saw it.
+
+## When to use it
+
+Use it whenever the public needs a shared factual baseline: before any consultation or deliberation, before a vote, or when a decision has already been made and must be explained.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Plain-language rewriting** at several reading levels, always reviewed by humans (WP4: LLM pipelines).
+- **Translation and text-to-speech** for multilingual and low-literacy audiences (WP4: LibreTranslate; Whisper/dembrane stack).
+- **Bias detection** that flags one-sided framing in drafts.
+- **A question-answering chatbot** grounded only in the vetted material, with citations.
+
+**Gamification**
+
+- **Quizzes and scenario challenges** that make complex topics easier to absorb (see *Gamified information tool*).
+- **Progress indicators** for multi-part explainers.
+
+## Watch out for
+
+- **One-way communication.** Informing is not involving; be honest about which level you are at.
+- **Hidden persuasion.** ""Balanced"" material that leans one way destroys trust. Test it on people who disagree.
+- **Information dumps.** More is not better. Keep the core short.
+- **False certainty.** AI-written text sounds confident. Show where evidence is contested.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,consult,any,any,Run structured feedback rounds,"Gather public input through surveys, comment periods, and targeted consultations.",consultation,any,Efficient way to collect broad input and surface concerns early.,"Feedback may not shape final decisions, risking consultation fatigue.",,"## What it is
+
+At the *Consult* level of public participation, the promise is to listen to and acknowledge concerns, and to report back on how public input influenced the decision. Structured feedback rounds collect input through surveys, comment periods and targeted consultations, in defined rounds with a clear question each time, and with feedback between rounds.
+
+The guidelines name the main risk: under a consultative mandate, people cannot see how their input matters, so their motivation and reflection decline (the engagement–consequentiality tension). Good feedback rounds make that influence visible.
+
+## How it works
+
+1. **Ask a focused question per round**, e.g. ""Which of these three options do you prefer, and why?"" rather than ""Any comments?""
+2. **Ask for reasons,** not just votes: ""What is your strongest argument?"" and ""What would change your mind?""
+3. **Share what you heard** between rounds: the main themes, disagreements and minority views.
+4. **Report back on influence:** for each main point, say whether it was adopted, modified or not taken up, and why (""you said, we did"").
+5. **Use several channels:** online survey, phone, paper, and targeted sessions with groups that rarely respond.
+6. **Close the cycle** with a final report linked to the full record of input.
+
+## When to use it
+
+Use it when the decision-making authority stays with officials but you want broad input at several points, for example on a draft plan, regulation or strategy.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Thematic clustering** of open answers, so you can report back within days rather than months (see *Topic clustering*).
+- **Summaries with source links**, so each theme can be traced to real responses (WP4: Jigsaw Sensemaker).
+- **Translation** of questions and answers (WP4: LibreTranslate).
+- **A feedback dashboard** that tracks what happened to each main point.
+
+**Gamification**
+
+- **Public counters:** ""3,400 responses in round 1"".
+- **""Your input in the next round"" notifications** that show people their contribution was used.
+
+## Watch out for
+
+- **Consultation fatigue.** Rounds with no visible effect teach people not to respond. Never skip the report-back.
+- **Tick-box consultation.** If the decision is already made, say so; consult only where input can change something.
+- **Skewed responses.** Open surveys over-represent the already-engaged. Monitor and reach out.
+- **Counting instead of weighing.** A view raised by few can still be decisive. Report reasons, not just numbers.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,involve,any,any,Establish ongoing working groups,Work directly with participants over multiple sessions so their concerns are consistently considered.,deliberation,any,Builds trust and ensures public aspirations are understood throughout.,Time-intensive and demands sustained commitment from participants and staff.,,"## What it is
+
+At the *Involve* level of public participation, you commit to working directly with the public throughout the process, so that their concerns are consistently understood and considered. A one-off event cannot do that. Ongoing working groups can: stable groups of participants who meet several times over weeks or months, follow the issue as it develops, and see how their input is used.
+
+Repeated contact is what builds trust. In stable groups, people learn each other's communication styles and come to see each other as people rather than positions. Disagreement becomes less likely to be misread as hostility, and changing one's mind feels safe (Flechtner and Veri 2026).
+
+## How it works
+
+1. **Define the mandate.** Write down what the groups will work on, what they will produce, and how decision-makers will respond. Avoid over-promising.
+2. **Form stable groups** of 5–25 people that stay together for the whole cycle.
+3. **Plan a rhythm of sessions**, e.g. one every two to three weeks, with a clear purpose for each: orientation, learning, problem definition, discussion, reflection, recommendations.
+4. **Leave time between sessions.** People need time to absorb and reflect; do not compress everything into one long session.
+5. **Feed back after every session.** Tell the groups what happened to their input since the last meeting: what was adopted, modified, or not taken up, and why.
+6. **Plan for turnover.** Keep a small waiting list, and give newcomers a short onboarding pack.
+
+## When to use it
+
+Use it when the issue unfolds over time (a plan, a budget, a reform), when you need the public's view at several decision points, and when you can commit staff to sustaining it. It works at any size; at large scale, run many working groups in parallel and connect them (see *Small group deliberation*).
+
+## How AI and gamification can help
+
+**AI**
+
+- **Session summaries** that bring absent members up to date, checked by the facilitator (WP4: LLM pipelines such as Claude 4 Sonnet, Mistral Large and LLaMA 3.3 70B).
+- **An impact dashboard** showing each input and its status: ""adopted"", ""modified"", or ""not taken up, with reason given"".
+- **View-evolution prompts** that help members notice how their thinking has changed between sessions (see *Reflection chatbot*).
+- **Translation and transcription** for members who need them (WP4: LibreTranslate; Whisper/dembrane stack).
+
+**Gamification**
+
+- **Participation streaks** that recognise consistent attendance, not volume of talk.
+- **A visible group journey:** the steps the group has completed and the decisions it has influenced.
+- **Certificates** at the end of the cycle (""Member of the 2026 working group on X""), issued via Chamilo LMS in AI4Deliberation.
+
+## Watch out for
+
+- **Fatigue and drop-out.** Long processes lose people. Keep sessions short and purposeful, and compensate participants where you can.
+- **Insiders.** Over time, working groups can become a small, privileged circle. Rotate some seats and publish how members were chosen.
+- **Time privilege.** Multi-session commitments exclude people with caring duties or irregular work. Offer asynchronous ways to contribute between sessions.
+- **Silence after input.** Nothing destroys motivation faster than not hearing back. Feedback is not optional.
+- **Rewarding presence over quality.** Streaks should recognise commitment, not reward people for talking more.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,collaborate,any,any,Co-design with a stakeholder panel,Partner with participants to jointly develop alternatives and a preferred solution.,design,any,Shared ownership improves legitimacy and the quality of proposals.,Consensus-building is slow and can be dominated by organized interests.,,"## What it is
+
+At the *Collaborate* level of public participation, the promise is to partner with the public in each aspect of the decision, including developing alternatives and identifying the preferred solution. A co-design panel brings together a mix of affected citizens and stakeholder representatives (community groups, businesses, service users, officials) to frame the problem, generate options and shape a preferred solution with the decision-makers.
+
+## How it works
+
+1. **Agree the mandate** in writing: what the panel can shape, what is fixed, and how its proposal will be used.
+2. **Compose the panel deliberately.** Include organised interests and unorganised citizens, e.g. some seats chosen by lot, so the panel is not only the usual voices.
+3. **Frame the problem together.** Start with an issue-mapping exercise before discussing solutions, so the panel is not locked into the authorities' framing.
+4. **Generate several alternatives,** then compare them side by side on agreed criteria.
+5. **Prototype and test:** draft proposals, get feedback from the wider public, and revise.
+6. **Agree a preferred solution** and record the main disagreements alongside it.
+7. **Report back** on how the decision-makers used the proposal.
+
+## When to use it
+
+Use it when you need solutions that work for many affected groups and need their ownership: service redesign, local plans, or policies whose implementation depends on stakeholders.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Counter-frame generation and issue clustering** to show alternative ways of framing the problem.
+- **Option structuring and comparative summaries** that set alternatives side by side.
+- **Argument maps** of the case for and against each option (WP4: oAMF).
+- **Summaries of public feedback** on prototypes (WP4: Jigsaw Sensemaker).
+
+**Gamification**
+
+- **Cooperative challenges:** ""Develop three alternatives before choosing one"".
+- **Framing milestones** and group progress meters.
+- **Role prompts** that ask members to evaluate options from another stakeholder's position.
+
+## Watch out for
+
+- **Capture by organised interests.** Professional stakeholders are better prepared. Balance the panel and facilitate actively.
+- **Slow consensus.** Agree in advance how decisions are made, and record disagreement rather than forcing consensus.
+- **Co-design in name only.** If the solution was decided in advance, the panel will notice.
+- **Narrow framing.** If the authorities set the question too tightly, the panel can only tweak details.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,empower,any,any,Delegate decision authority,Place final decision-making power directly in the hands of participants.,decision,any,Maximizes legitimacy and public buy-in for the outcome.,High political risk and requires institutional commitment to honor the result.,,"## What it is
+
+At the *Empower* level of public participation, the promise is ""we will implement what you decide"": final decision-making power is placed in the hands of the public. This gives the strongest consequentiality, the factor that most motivates people to invest effort, and the highest legitimacy and public buy-in.
+
+The best-known example is **participatory budgeting**, which started in Porto Alegre, Brazil, in 1989: residents decide how part of a public budget is spent, and the city implements the winning projects.
+
+## How it works
+
+1. **Define exactly what is delegated:** the decision, the budget or scope, and the legal basis. Be precise about limits (legality, total cost).
+2. **Secure institutional commitment** before launch: a formal resolution or a public pledge by the decision-makers to implement the result.
+3. **Make participation inclusive,** because now it really matters who takes part. Use civic lottery or strong representativeness safeguards.
+4. **Deliberate before deciding:** information, discussion and reflection, not just a vote.
+5. **Use a clear, transparent decision rule,** e.g. ranked voting on proposals that meet the criteria.
+6. **Implement and report:** track each decision publicly until it is delivered.
+
+## When to use it
+
+Use it for bounded decisions where the public's judgement is legitimate and the institution can commit in advance: a share of a budget, the choice between pre-assessed options, local projects. It is rarely suitable for decisions with major effects on rights or minorities without additional safeguards.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Comparative summaries** of proposals, so voters can weigh them fairly.
+- **Translation and accessible formats** so everyone can take part in the decision (WP4: LibreTranslate; Whisper/dembrane stack).
+- **An implementation dashboard** that tracks each decision from vote to delivery.
+
+**Gamification**
+
+- **Progress tracking** of funded projects, so participants see the result.
+- **Certificates and public recognition** for participants.
+
+## Watch out for
+
+- **Political risk.** If decision-makers back out, trust collapses. Get commitment first.
+- **Who decides for whom.** If participants are not representative, empowering them can entrench inequality. Non-participants have no say, which is the critique raised by Lafont (2019).
+- **Voting without deliberation.** Aggregating preferences too early undermines reflection.
+- **Minority protection.** Majority decisions can harm small groups. Set protective criteria in advance.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,any,online,any,Adopt an online deliberation platform,"Use a digital platform to host discussion, voting, and proposal-building remotely.",deliberation,any,"Low cost, wide reach, and flexible participation across locations and schedules.",Excludes those with poor digital access and can reduce discussion depth.,,"## What it is
+
+An online deliberation platform hosts discussion, learning, voting and proposal-building on the web, so people can take part from anywhere, live or in their own time. It lowers the cost of taking part and makes very large processes possible.
+
+But the platform shapes the deliberation. Many institutional platforms offer only a flat, chronological comment stream, which makes moderation easy but inhibits real exchange (Black 2011), and they often lack grouping, facilitation tools or data access. In the example report in the WP2 guidelines, a platform without grouping made every small-group design *BLOCKED*. **Choose the platform for the deliberation you want, not the other way round.**
+
+## What to look for
+
+- **Small groups:** can it create, schedule and re-form groups of 5–25 people?
+- **Structure:** threaded replies, argument maps or structured prompts, not just a flat comment wall.
+- **Live and asynchronous modes:** video rooms for group sessions, and discussion boards for in-between work.
+- **Facilitation tools:** speaking queues, timers, moderation queues, the ability for a facilitator to join any room.
+- **Multimodality:** text, audio, video and images, for both information and contributions.
+- **Accessibility:** works on phones and with screen readers, offers captions and translation, and works on low bandwidth.
+- **Data access and export:** you can analyse contributions, run clustering and summaries, and publish the full record.
+- **Privacy and hosting:** GDPR compliance, data stored where your rules require, clear consent flows.
+- **Transparency:** logs of every moderation action and every AI intervention.
+
+Open-source examples used by public bodies include Decidim and CONSUL; Pol.is is used for opinion mapping. These are illustrations, not endorsements; check each against the list above.
+
+## How it works
+
+1. **Design the process first** (stages, group sizes, outputs), then pick or configure the platform.
+2. **Test with real users** from different age groups and digital skill levels before launch.
+3. **Provide offline routes** in parallel: phone, paper with a QR code, and help desks in libraries or community centres.
+4. **Onboard people** with a short orientation video and a practice activity.
+5. **Staff it:** moderators and facilitators need to be visible on the platform, not just behind it.
+
+## When to use it
+
+Use it whenever participation happens online, fully or partly. At large scale it is the only practical way to run many groups in parallel and to connect their outputs.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Translation and transcription** built into the platform (WP4: LibreTranslate, self-hosted and GDPR-compliant; Whisper/dembrane transcription stack).
+- **Participation analytics** for facilitators (WP4: Convokit).
+- **Content moderation** that flags toxic language for human review (WP4: Detoxify).
+- **Argument extraction and summaries** with links to sources (WP4: oAMF; Jigsaw Sensemaker; LLM pipelines).
+- **Channel routing:** direct people to phone, paper or in-person options when online does not work for them.
+
+**Gamification**
+
+- **Onboarding progress indicators** that guide new users through the first steps.
+- **Progress bars, milestones and certificates** (in AI4Deliberation, via Chamilo LMS).
+- **Public counters:** ""2,000 citizens have already joined"".
+
+## Watch out for
+
+- **The digital divide.** Online-only participation favours the connected, the educated and the confident. Always keep offline routes open.
+- **Flat comment walls.** They turn deliberation into monologues. Avoid platforms that offer nothing else.
+- **Vendor lock-in.** Make sure you can export all data in open formats.
+- **Opaque AI.** Tell participants when AI is used, and keep humans in charge of moderation decisions and synthesis.
+- **Weak social presence.** Asynchronous text alone erodes trust. Add live group sessions or video introductions (see *Gamified group-building*).
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,any,face-to-face,any,Host in-person deliberation events,Bring participants together physically for facilitated discussion.,deliberation,any,"Richer dialogue, stronger relationships, and higher-quality deliberation.",Higher cost and logistics limit reach and exclude those who cannot travel.,,"## What it is
+
+Face-to-face deliberation brings participants together in one place for facilitated discussion. It is where deliberation works best: people see each other, read each other's reactions, and build the trust and empathy that make honest exchange possible (Kuhar et al. 2019; Ryfe 2002). The scaling paper notes that group building and a sense of community are supported most by real-world encounters, which are much harder to replicate online.
+
+## How it works
+
+1. **Choose an accessible venue:** public transport, step-free access, quiet rooms for small groups, and a space for plenaries.
+2. **Remove practical barriers:** pay participants or cover travel, offer childcare, provide meals, and schedule outside working hours.
+3. **Plan the day around small groups:** orientation, group building, information, small-group discussion, reflection, and plenary report-back.
+4. **Train facilitators,** one per table.
+5. **Capture everything:** notes, table outputs and recordings (with consent) for the synthesis.
+6. **Follow up** with a summary and next steps.
+
+## When to use it
+
+Use it when depth and trust matter most, when participants are local, and when the budget allows venues, facilitators and compensation. For larger or dispersed groups, combine it with online participation (see *Combine in-person and online participation*).
+
+## How AI and gamification can help
+
+**AI**
+
+- **Transcription and note-taking** so facilitators can focus on people (WP4: Whisper/dembrane stack).
+- **Live translation** for multilingual tables (WP4: LibreTranslate).
+- **Fast synthesis** of table outputs for the plenary (WP4: Jigsaw Sensemaker), checked by facilitators.
+
+**Gamification**
+
+- **Icebreakers and cooperative games** for group building.
+- **Role-playing** to explore other perspectives.
+- **A visible wall of progress,** e.g. table outputs added to a shared board as they are completed.
+
+## Watch out for
+
+- **Who can come.** Travel, time and cost exclude people. Compensate and choose times and places carefully.
+- **Limited reach.** In-person events reach fewer people. Share results widely.
+- **Dominant voices.** Face-to-face does not prevent domination. Facilitation still matters.
+- **Lost records.** If table discussions are not captured, their reasoning disappears from the synthesis.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,any,hybrid,any,Combine in-person and online participation,Blend physical events with digital channels so people can join whichever way suits them.,deliberation,any,Balances reach with depth and widens who can take part.,More complex to run and requires equitable integration of both channels.,,"## What it is
+
+A hybrid process blends physical events with digital channels so people can join whichever way suits them. The guidelines call this *scaling inclusion by design diversity*: combining online and face-to-face interaction, synchronous and asynchronous formats, and several modes of communication, so the process is not dominated by the usual groups.
+
+## How it works
+
+1. **Design one process, not two.** In-person and online participants follow the same agenda, see the same information and feed into the same synthesis.
+2. **Choose a hybrid model:** *parallel tracks*, where in-person and online groups deliberate separately and their outputs are merged; *mixed groups*, with in-person tables and remote members connected by video (harder to do well); or *staged*, with online learning first and in-person deliberation after, or the other way round.
+3. **Make the online side first-class:** good audio, a facilitator dedicated to remote participants, and equal speaking time.
+4. **Offer low-tech routes:** phone participation, paper materials with QR codes, help desks in libraries.
+5. **Merge outputs transparently,** showing which input came from which channel.
+
+## When to use it
+
+Use it when you need both depth and reach, when participants are geographically spread, or when some groups cannot travel or cannot go online.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Transcription** of in-person sessions so online participants can follow them (WP4: Whisper/dembrane stack).
+- **Translation** across both channels (WP4: LibreTranslate).
+- **Channel routing** that suggests the best way for each person to take part.
+- **A combined synthesis** of in-person and online input (WP4: Jigsaw Sensemaker).
+
+**Gamification**
+
+- **Shared progress meters** that count both channels together, so neither feels secondary.
+- **Collective milestones** across channels.
+
+## Watch out for
+
+- **Second-class participants.** Remote participants often get less attention. Assign a facilitator to them.
+- **Unequal channel use.** Different groups prefer different channels; monitor whether one channel's voices dominate the synthesis.
+- **Complexity and cost.** Hybrid takes more staff and technology. Start with parallel tracks if resources are tight.
+- **Technical failure.** Test equipment before every session.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,any,any,self-selection,Launch an open call for participants,Invite anyone interested to take part through a low-barrier open sign-up.,recruitment,any,"Broad reach, low cost, and strong sense of openness.",Self-selection skews toward the already-engaged and less representative groups.,,"## What it is
+
+An open call invites anyone interested to sign up, with as few barriers as possible. It is cheap, it reaches many people, and it signals that the process is open to all.
+
+Its weakness is well documented: open processes tend to be dominated by older, wealthier and better-educated citizens (Solt 2008), while digital mobilisations attract like-minded, ideologically similar groups (Schlozman et al. 2012). Without motivation and active outreach, an open call reaches only the already-engaged. Recruitment is therefore both a democratic and a psychological task: it must make inclusion possible and participation desirable.
+
+## How it works
+
+1. **Keep the invitation simple.** Every invitation should explain three things: what the process is about, how participants will take part, and why their contribution matters.
+2. **Use plain, local language.** ""Help shape ideas for your city's climate plan"" works better than an abstract call to ""democratic participation"".
+3. **Offer many ways in:** online, by phone, on paper, in person; forms that work on a smartphone; leaflets with a QR code linking to a short video.
+4. **Go beyond digital channels:** posters, local radio, and community organisations reach people that online ads miss.
+5. **Monitor who signs up** and adjust outreach continuously (see *Add representativeness safeguards*).
+6. **Tell people what happens next:** dates, time commitment, and how results will be used.
+
+## When to use it
+
+Use it when openness and reach matter more than strict representativeness, or as the entry point for a large process. Combine it with representativeness safeguards and *Discursive stratification* to correct for who signs up.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Rewrite invitations** into plain, local language, and **translate** them into every relevant language (WP4: LibreTranslate).
+- **Test wording** with A/B trials to see which messages are clearest and most appealing.
+- **Answer questions** from potential participants through a chatbot, including a voice option for people with low literacy or visual impairments.
+- **Personalise messages** with local examples of what is at stake.
+- **Detect under-represented groups** among sign-ups and suggest targeted outreach.
+
+**Gamification** (motivational and mobilisation)
+
+- **Public counters:** ""2,000 citizens have already joined"".
+- **Milestones** that link individual action to collective success: ""Your registration helps balance the sample"".
+- **Badges** for constructive roles, such as ""Community Voice"" or ""Fact-Checker"".
+- **Role prompts** that help people imagine their part: ""Deliberate as a local policymaker"".
+- **Invitation rewards** for bringing others in, used with care.
+
+## Watch out for
+
+- **Online ads and email only.** These mainly reach people who are already active.
+- **Jargon and mass mailings** that make the process sound like marketing.
+- **Over-promising.** Suggesting participation will directly change the law leads to disappointment later.
+- **Competitive games.** Leaderboards of the ""most active"" reward visibility over the quality of reasoning.
+- **Social pressure.** Rewards for recruiting friends can feel coercive.
+- **One-off announcements.** Recruitment is a continuous process that keeps the door open until the participants reflect the diversity of the wider public.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,any,any,self-selection,Add representativeness safeguards,Layer targeted outreach and quotas on top of open recruitment to correct for skew.,recruitment,any,Keeps the process open while improving demographic balance.,Adds recruitment effort and cannot fully match random selection.,,"## What it is
+
+An open call keeps the process open to everyone, but it does not deliver a representative group: the already-engaged sign up first. Representativeness safeguards correct for this without closing the door. They combine monitoring (who is missing?), targeted outreach (go and find them), and, where needed, quotas or weighting (make sure their voices count).
+
+They cannot fully match the representativeness of random selection (sortition). They can, however, bring an open process much closer to the population it serves, and they can protect the diversity of *views* as well as of demographics (see *Discursive stratification*).
+
+## How it works
+
+1. **Define the reference population** and the characteristics that matter for this issue: age, gender, region, education, and context-specific groups such as farmers in an agricultural policy debate or migrants in an integration discussion.
+2. **Collect a few voluntary demographic questions** at sign-up, with clear consent.
+3. **Monitor continuously.** Compare sign-ups against the reference population in a dashboard, e.g. ""women 41% vs. 51%; rural residents 12% vs. 27%"".
+4. **Trigger targeted outreach** when a group falls behind: community organisations, libraries, local radio, phone and paper registration, events where those people already are.
+5. **Use soft quotas** for limited places, e.g. reserving group seats so every small group mixes backgrounds.
+6. **Report transparently** on who took part and how the sample differs from the population.
+
+## When to use it
+
+Use it with any open call, especially when the outcome needs legitimacy across the whole population. It is a middle path between pure self-selection and sortition, and it costs less than either a full civic lottery or a fully closed process.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Detect who is missing** (e.g. low female participation, an urban bias) and automatically suggest new outreach campaigns.
+- **Segment outreach messages** for different groups, in their languages and formats (WP4: LibreTranslate; text-to-speech via the Whisper/dembrane stack).
+- **Manage multi-channel registration** so online, phone and paper sign-ups land in one system.
+- **Form diverse groups** that balance demographics and viewpoints.
+
+**Gamification**
+
+- **A public diversity dashboard** with anonymised statistics, which shows the process is serious about inclusion.
+- **Milestones:** ""Your registration helps balance the sample"".
+- **Collective goals:** ""We still need 200 participants from rural areas"".
+
+## Watch out for
+
+- **Misreading the data.** A dashboard is only as good as its reference numbers. Check the baseline and say where it comes from.
+- **Algorithmic outreach bias.** AI targeting can miss groups that leave little digital trace. Combine it with human contact through local organisations.
+- **Tokenism.** Recruiting a few people from a group is not the same as giving them a voice. Check that they can speak and are heard in the groups.
+- **Weighting bias.** Re-weighting results after the fact can distort them. Prefer balanced participation over statistical correction, and publish any weighting.
+- **Privacy.** Demographic data is sensitive. Keep it voluntary, minimal and separate from contributions.
+- **Treating it as done.** Keep monitoring until the end of recruitment, not just at launch.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+any,any,any,sortition,Recruit by civic lottery,Select participants through stratified random sampling to mirror the wider population.,recruitment,any,Produces a demographically representative mini-public with high legitimacy.,"Costly to recruit and incentivize, and reaches only a small number of people.",,"## What it is
+
+A civic lottery (sortition) selects participants at random, so every resident has an equal chance to take part (Owen and Smith 2018). It is usually done in two stages, with stratification to correct for who responds: the result is a group that mirrors the wider population on key characteristics. Stratified selection is how most citizens' assemblies are recruited, from the British Columbia Citizens' Assembly (about 160 members, with seats balanced by region and gender; Gibson 2007) onwards.
+
+## How it works
+
+1. **Send invitations at random** to a large number of households, e.g. drawn from the address register. Only a small share usually respond, so invite many more people than you need.
+2. **Ask respondents a few questions** (age, gender, region, education, and any characteristic that matters for the issue) and check their availability.
+3. **Select the final panel by stratified lottery** so it matches the population on those characteristics. Published algorithms help keep each volunteer's chance of selection as equal as possible (Flanigan et al. 2021).
+4. **Consider attitudinal or discursive diversity** too, e.g. a question on the issue itself, so that the range of views is represented.
+5. **Remove barriers to saying yes:** pay participants, cover travel and childcare, and provide accessible materials.
+6. **Publish the method** and the panel's composition.
+
+## When to use it
+
+Use it when legitimacy and representativeness matter more than the number of people involved: citizens' assemblies, juries, deliberative polls, and any panel making recommendations on behalf of the public.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Accessible invitations:** plain-language and translated letters, plus a chatbot or phone line that answers questions (WP4: LibreTranslate).
+- **Monitoring of response bias,** showing which groups are not responding so you can follow up.
+
+**Gamification**
+
+- Keep it minimal. **Participation certificates** and recognition at the end are appropriate; competitive elements are not.
+
+## Watch out for
+
+- **Response bias.** Even with random invitations, the people who reply skew educated and interested. Stratification and compensation reduce this, but do not remove it.
+- **Cost.** Mailing, follow-up and compensation are expensive.
+- **Small numbers.** A lottery reaches few people; communicate its work to the wider public.
+- **Legitimacy for non-participants.** Everyone else had no say, so pair the panel with wider consultation or a public vote where its recommendations carry real power.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,empower,any,sortition,Convene a Citizens' Assembly,"Assemble a large, randomly selected body empowered to deliberate and issue binding recommendations.",decision,any,"Gold-standard for legitimacy, representativeness, and considered judgment.","Expensive, lengthy, and demanding to organize and sustain.",,"## What it is
+
+A citizens' assembly is a large, randomly selected body, typically 50 to 150 people, that learns about an issue, hears from experts and stakeholders, deliberates over several weekends, and issues recommendations. Ireland's Citizens' Assembly (2016–2018, 99 citizens and a chair) is a well-known example: its recommendations on abortion led to the 2018 referendum that changed the constitution. In Ostbelgien (the German-speaking community of Belgium), a permanent citizens' council has set agendas for citizens' panels since 2019, and parliament must respond to their recommendations.
+
+## How it works
+
+1. **Set the mandate:** the question, the timeline, and what decision-makers commit to doing with the recommendations.
+2. **Recruit by civic lottery** with stratification (see *Recruit by civic lottery*).
+3. **Learning phase:** balanced expert and stakeholder input, with time for questions.
+4. **Consultation phase:** submissions from the wider public that the assembly reads.
+5. **Deliberation phase:** most work happens at facilitated tables of 6–10 people, with plenaries for sharing (Curato et al. 2021).
+6. **Decision phase:** drafting and voting on recommendations, with the minority positions recorded.
+7. **Response:** a formal, public response from the decision-makers, recommendation by recommendation.
+
+Budget for 20–40 hours of participants' time over several weekends, plus a secretariat, facilitators, experts and compensation.
+
+## When to use it
+
+Use it for contested, value-laden questions where politicians are stuck and need a legitimate, considered public judgement: constitutional issues, climate policy, electoral reform.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Summaries of public submissions,** which can number in the thousands (see *Topic clustering*; WP4: Jigsaw Sensemaker).
+- **Transcription and translation** of sessions (WP4: Whisper/dembrane stack; LibreTranslate).
+- **Draft recommendation texts** from table outputs, edited by members (see *Discussion summarization*).
+
+**Gamification**
+
+- **Light cooperative elements** only: progress through the assembly's phases and collective milestones.
+- **Certificates:** ""Member of the 2026 Citizens' Assembly on X"".
+
+## Watch out for
+
+- **No commitment to respond.** An assembly without a formal response mechanism produces reports that are ignored.
+- **Organiser framing.** The question and the expert line-up shape the outcome. Involve diverse stakeholders in designing both.
+- **Cost and length.** Plan the budget for the full cycle, including the response.
+- **Distance from the public.** Most people never hear of the assembly. Broadcast sessions and communicate results widely.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+"small,medium",empower,face-to-face,sortition,Run a Citizens' Jury,Convene a small randomly selected panel that hears evidence and deliberates to a verdict.,deliberation,any,"Deep, high-quality deliberation with a representative small group.",Very small sample limits reach and statistical representativeness.,,"## What it is
+
+A citizens' jury is a small, randomly selected panel, typically 12–24 people, that hears evidence from witnesses, questions them, deliberates, and delivers a verdict or set of recommendations, usually over four to five days. The format was developed by the Jefferson Center in the United States in the 1970s. A well-studied variant is the **Oregon Citizens' Initiative Review**, where about two dozen randomly selected voters review a ballot measure and write a statement that goes into the official voters' pamphlet (Knobloch et al. 2013).
+
+## How it works
+
+1. **Frame a clear charge,** e.g. ""Should the city adopt option A or B, and why?""
+2. **Recruit by stratified lottery** (see *Recruit by civic lottery*).
+3. **Select witnesses from different sides,** agreed with an advisory group of stakeholders who disagree with each other.
+4. **Hear and question evidence:** witnesses present, then jurors question them.
+5. **Deliberate** in facilitated small groups and plenary.
+6. **Deliver the verdict** in the jurors' own words, with the reasons and any minority view.
+7. **Get a formal response** from the commissioning body.
+
+## When to use it
+
+Use it for a specific, well-defined question where a short, intensive, representative review adds legitimacy: a policy choice, a ballot measure, or a contested local decision.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Plain-language summaries** of evidence (WP4: LLM pipelines), reviewed by the organisers.
+- **Transcription** of witness sessions so jurors can revisit them (WP4: Whisper/dembrane stack).
+- **Draft verdict texts** from jurors' notes, which jurors then edit.
+
+**Gamification**
+
+- Keep it minimal: **certificates** and public recognition after the verdict.
+
+## Watch out for
+
+- **Small sample.** Twelve to 24 people cannot be statistically representative. Present the verdict as considered judgement, not as public opinion.
+- **Witness selection** shapes the outcome; make it transparent and balanced.
+- **Facilitator influence.** Facilitators must stay neutral on the substance.
+- **Ignored verdicts.** Agree in advance how the commissioning body will respond.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+medium,collaborate,any,sortition,Hold a Deliberative Poll,Survey a representative sample before and after informed deliberation to measure considered opinion.,evaluation,any,Reveals how informed opinion shifts and carries scientific credibility.,Resource-heavy and requires expert facilitation and survey design.,,"## What it is
+
+A Deliberative Poll, developed by James Fishkin, surveys a representative sample before and after a period of informed deliberation. It shows not what the public thinks now, but what it *would* think if it had the chance to learn and discuss. The best-known recent example is **America in One Room** (2019), where a national sample of US voters deliberated over a weekend; polarisation on several issues decreased (Fishkin et al. 2021).
+
+## How it works
+
+1. **Draw a random, representative sample** (see *Recruit by civic lottery*), and survey them on the issue.
+2. **Send balanced briefing materials,** reviewed by an advisory board representing different views.
+3. **Hold the deliberation event:** small, moderated groups that formulate questions, then plenary sessions where competing experts answer them.
+4. **Survey again** at the end, using the same questions.
+5. **Compare** before and after, ideally against a control group that did not deliberate.
+6. **Publish** the results and the changes in opinion, with the methodology.
+
+## When to use it
+
+Use it when decision-makers want to know the public's considered view on a set of options, and when scientific credibility matters, for instance for evaluating a policy direction or informing a referendum.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Survey analysis** and visualisation of opinion change.
+- **Plain-language and translated briefings** (WP4: LLM pipelines; LibreTranslate).
+- **Summaries of small-group questions** for the expert panels (WP4: Jigsaw Sensemaker).
+
+**Gamification**
+
+- **Learning quizzes** in the briefing phase, used carefully so they don't steer opinions.
+- **""Your view before and after"" cards** for participants (see *Reflection chatbot*).
+
+## Watch out for
+
+- **Cost.** Representative sampling, travel, experts and survey design are resource-heavy.
+- **Briefing bias.** Opinion change can reflect the materials rather than the deliberation. Have them reviewed by people who disagree.
+- **Moderator influence.** Moderators facilitate; they do not give opinions.
+- **Misreading results.** A Deliberative Poll measures considered opinion; it is not a decision. Say so when publishing.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,"consult,involve",online,self-selection,Run a large-scale online consultation,Crowdsource ideas and feedback from a broad self-selected public through a digital platform.,consultation,any,Reaches large numbers cheaply and surfaces a wide range of ideas.,"Prone to skew, low deliberative depth, and gaming without safeguards.",,"## What it is
+
+A large-scale online consultation collects ideas and feedback from a broad, self-selected public through a digital platform. It reaches many people cheaply and surfaces a wide range of ideas. On its own, though, it is usually expressive rather than deliberative: people post views but rarely weigh each other's reasons.
+
+The WP2 guidelines show how to make it more deliberative even under typical constraints. Their example report starts from an online platform, an open call, a consultative mandate, asynchronous participation, a flat comment structure, no grouping, a single seven-day cycle, and 5,000 target participants. The best-scoring design for those constraints was **Structured Asynchronous Deliberation with AI Moderation** (fit score 85.9/100): a time-bounded asynchronous process with structured prompts, clustering, and traceable synthesis.
+
+## How it works
+
+1. **Recruit openly**, with a recruitment plan and diversity monitoring.
+2. **Orient and inform asynchronously:** a short orientation, a layered and balanced briefing, and optional comprehension checks.
+3. **Structure the contributions.** Instead of ""comment below"", ask structured prompts: ""What is the problem as you see it?"", ""What option do you prefer, and why?"", ""What is the strongest argument against your view?""
+4. **Stage the timeline:** problem definition, then discussion, then a reflection pause, then a final round of preferences. Do not merge them into one open thread.
+5. **Cluster and summarise** contributions as they arrive, and show participants the emerging themes and counter-arguments.
+6. **Synthesise with provenance**, validate with participants, and publish.
+7. **Close the loop:** report how each main recommendation was handled.
+
+## Why it fits
+
+When the mandate is consultative and resources are limited, the guidelines suggest *deliberative treatments* rather than full deliberation:
+
+- **temporal structuring:** stages, pauses and rhythms;
+- **discursive structuring:** clustering, mapping and synthesis;
+- **perspective expansion:** multi-frame views and counter-arguments;
+- **procedural cues and traceability:** prompts, feedback and links between outputs and justifications.
+
+Their purpose is to make constrained participation deliberative where it can be, rather than purely expressive.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Thematic clustering and argument extraction** (WP4: oAMF; Jigsaw Sensemaker).
+- **Plain-language summaries** of the briefing and of the emerging discussion (WP4: LLM pipelines such as Claude 4 Sonnet, Mistral Large and LLaMA 3.3 70B).
+- **Participation and tone monitoring**, with flags for human moderators (WP4: Convokit; Detoxify).
+- **Report generation with provenance**, so every statement links back to its sources.
+- **An impact pathway dashboard** that shows how input is taken up.
+
+**Gamification**
+
+- **Progress bars for coverage:** ""Every option now has arguments on both sides"".
+- **Collective goal visualisation** and milestone badges.
+- **Participation certificates** and celebration notices for major milestones.
+- **Interactive quizzes** in the learning phase.
+
+## Watch out for
+
+- **Super-participation.** A small minority produces most contributions (Graham and Wright 2014). Show the spread of contributors, not just the volume.
+- **Gaming and campaigns.** Coordinated groups can flood the consultation. Detect bursts and report them transparently.
+- **Flat threads.** Without structure, contributions become parallel monologues.
+- **Symbolic outcomes.** If people never hear what happened, they will not come back. Publish a response to every main recommendation.
+- **Rushing to aggregate.** Never move straight from posting to voting; build in a reflection step.
+- **AI flattening.** Summaries favour frequent, well-worded arguments. Keep minority views and open questions visible.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+"small,medium",involve,face-to-face,any,Facilitate deliberative workshops,Run structured in-person workshops where a small group works through the issue together.,deliberation,any,"Intimate setting fosters trust and detailed, careful discussion.",Limited scale and dependent on skilled facilitation.,,"## What it is
+
+Deliberative workshops are structured, in-person sessions in which a small group (typically 8–30 people) works through an issue together with a facilitator: understanding the problem, exchanging views, weighing options and producing shared conclusions. The intimate setting builds trust and allows detailed, careful discussion. Facilitation has a measurable effect on the quality of deliberation and on attitude change (Kuhar et al. 2019).
+
+## How it works
+
+1. **Set a clear purpose and output** for the workshop: a set of priorities, criteria, or recommendations.
+2. **Plan the arc:** welcome and ground rules, group building, information input, small-group discussion, reflection, and conclusions.
+3. **Use proven methods:** *World Café*, with rotating tables to cross-pollinate ideas; *scenario discussions* to explore consequences; and *dot voting or ranking* only after discussion, never before.
+4. **Keep groups small** at tables of 4–8 within the workshop.
+5. **Record reasoning,** not just outcomes, and check the record with participants at the end.
+6. **Run a series** if the issue needs it: several workshops build trust and depth.
+
+## When to use it
+
+Use it with small or medium groups when you need depth and trust: early problem definition, testing options with affected communities, or working through local issues.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Transcription and note-taking** (WP4: Whisper/dembrane stack).
+- **Quick summaries** of table outputs for the closing plenary, checked by the facilitator.
+- **Translation** for multilingual groups (WP4: LibreTranslate).
+
+**Gamification**
+
+- **Icebreakers and cooperative games** for group building.
+- **Role-play** (""argue from the point of view of…"") for perspective-taking.
+- **A visible progress wall** through the workshop's stages.
+
+## Watch out for
+
+- **Facilitator dependence.** The quality depends heavily on facilitation skill. Invest in experienced facilitators.
+- **Limited scale.** Workshops reach few people. Run several, or link them to a wider process.
+- **Who attends.** Open workshops attract the already-engaged. Use targeted invitations.
+- **Voting too early** shuts down deliberation.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,hybrid,sortition,Scale a representative mini-public,Combine random selection with hybrid delivery to run a large yet representative deliberation.,deliberation,any,Marries representativeness with reach across formats.,Complex logistics and higher cost to coordinate both channels.,,"## What it is
+
+A mini-public is a randomly selected, representative group that deliberates on behalf of the wider public. Scaling it means combining random selection with hybrid delivery, running in-person and online groups in parallel, so many more participants can take part while staying representative. America in One Room showed that a representative sample of several hundred can deliberate productively in small groups (Fishkin et al. 2021); the guidelines note that the format can be extended to several thousand participants.
+
+## How it works
+
+1. **Recruit by stratified lottery** at a larger scale (see *Recruit by civic lottery*), and let selected participants choose in-person or online.
+2. **Check representativeness per channel:** the in-person and online groups should both be balanced, or be balanced together.
+3. **Run parallel small groups** of 8–12 with the same agenda and materials in both channels (see *Small group deliberation*).
+4. **Connect the groups** through synthesis and a meta-panel of rotating representatives that compares results across groups and channels.
+5. **Return the synthesis** to all groups for validation.
+6. **Report** results by channel as well as overall, to check that one channel did not dominate.
+
+## When to use it
+
+Use it when you need both representativeness and more participants than a single assembly allows, for example for national or regional questions, or when you want the legitimacy of a mini-public with wider public involvement.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Grouping and participation monitoring** across many groups (WP4: Convokit).
+- **Cross-group, cross-channel synthesis** with provenance (WP4: Jigsaw Sensemaker; oAMF).
+- **Transcription and translation** in both channels (WP4: Whisper/dembrane stack; LibreTranslate).
+
+**Gamification**
+
+- **Group progress meters** and an assembly-wide completion marker across channels.
+- **Certificates** for all members.
+
+## Watch out for
+
+- **Channel inequality.** Online and in-person participants must have equal weight in the synthesis.
+- **Logistics and cost.** Coordinating many groups in two channels needs strong project management.
+- **Synthesis overriding groups.** Each group must recognise its reasoning in the final result.
+- **Drop-out** differs by channel. Monitor it, and rebalance if needed.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,inform,online,self-selection,Mount a digital public information drive,Distribute balanced explainer content at scale through online channels.,learning,any,Cost-effectively informs a very large audience.,Purely informational with minimal two-way engagement.,,"## What it is
+
+A digital information drive distributes balanced explainer content at scale through online channels: websites, social media, video platforms, messaging apps and newsletters. It informs a very large audience cheaply. It is purely informational (the *Inform* level), but it is often the first contact people have with an issue and the entry point to deeper participation.
+
+## How it works
+
+1. **Start from balanced content** reviewed by people with different views (see *Build a balanced information campaign*).
+2. **Cut it into short formats:** 2–3 minute videos, carousels and infographics, short audio clips, and a plain-language landing page with deep dives.
+3. **Plan the channels:** where your audiences are, including those you rarely reach, such as messaging groups, community influencers and local media.
+4. **Use plain, local language,** e.g. ""What does the new climate plan mean for your street?""
+5. **Invite the next step:** each piece links to ways to ask questions or take part.
+6. **Measure understanding,** not only reach, e.g. with short quizzes or follow-up surveys.
+
+## When to use it
+
+Use it to inform a large population cheaply, before a vote, a consultation or a deliberative process, or to explain a decision that has been taken.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Format translation:** turn one vetted brief into videos, captions, audio and visuals (WP4: LLM pipelines), always reviewed by humans.
+- **Translation** into all relevant languages (WP4: LibreTranslate).
+- **A question-answering chatbot** grounded in the vetted material.
+- **Analytics** showing which audiences are not being reached.
+
+**Gamification**
+
+- **Short quizzes** that test and reinforce understanding.
+- **Public counters** and shareable ""I learned about…"" cards.
+
+## Watch out for
+
+- **One-way only.** Information without a route to participation can feel like a PR campaign. Always offer a next step.
+- **Algorithmic reach.** Platforms show content to people who already engage. Use paid targeting and community partners to reach others.
+- **Misinformation.** Monitor responses and correct false claims quickly.
+- **Persuasion creep.** Keep it balanced; the goal is to inform, not to sell.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Small group deliberation,"Split participants into many small online groups of 5–25 people who deliberate in parallel on the same question, then connect their outputs through a shared synthesis.",deliberation,"Reflection,Equality,Authenticity","Keeps discussion deep, reciprocal and equal even with thousands of participants; lowers the time each person must invest; lets people get to know who they are talking to.","Each person only meets the views in their own group; needs a platform that supports grouping, enough facilitation, and a synthesis step so groups do not end up isolated.",online-platform,"## What it is
+
+Good deliberation happens in small groups. Instead of enlarging one forum until only the loudest voices are heard, *scale by parallelization*: split participants into many small groups that deliberate on the same question at the same time, then connect what they produce.
+
+This is not an exotic departure from classic deliberation. Even citizens' assemblies do most of their substantive work at facilitated tables and use plenary sessions mainly to share outputs (Curato et al. 2021). Face-to-face, the format has reached up to 3,500 people in the 21st Century Town Meeting (Lukensmeyer and Brigham 2002) and several thousand in the America in One Room format (Fishkin et al. 2021). Online, one platform can host hundreds of groups at once.
+
+## Why small groups: the arithmetic
+
+If everyone in a forum gets one turn to speak, one round takes as long as all those turns added together (Flechtner and Veri 2026). With **2,000 participants speaking for 2 minutes each**, a single round lasts about **67 hours**. In groups of 10, the same round takes **20 minutes**, so every group can complete several rounds in one evening.
+
+Small groups also address three of the tensions that appear at scale:
+
+- **Time:** taking part means engaging with 10 people, not 2,000, so people with jobs and caring duties can join without the 20–40 hours a citizens' assembly asks for.
+- **Overload:** each person follows a manageable set of arguments instead of thousands of comments.
+- **Trust:** stable groups let people learn each other's styles, so disagreement is less likely to be read as hostility and changing one's mind feels safe.
+
+## How it works
+
+1. **Choose a group size.** Between 5 and 25 people (the guidelines' ""discussion cells""); for live video, around 8–12 is a good rule of thumb.
+2. **Form the groups deliberately.** Mix backgrounds and viewpoints (see *Discursive stratification* and *Gamified group-building*), and keep groups stable across sessions.
+3. **Give every group the same materials and agenda:** problem definition → open discussion → self-reflection → collective decision.
+4. **Run the sessions on your platform**, live (video) or asynchronously (threaded discussion over several days).
+5. **Connect the groups.** After each round, share short summaries across groups, send rotating representatives to a meta-deliberation panel that identifies common themes and divergences, or both.
+6. **Close the loop.** Return the consolidated results to the groups for refinement, and make sure every group can find its own reasoning in the final output.
+
+## Why it fits your process
+
+At *Involve* level you commit to showing that people's concerns were understood and considered, which requires reasoning rather than a head count. With an open call, the people who sign up skew towards those with more time, and small groups keep the time cost low for everyone else.
+
+**Check your platform first.** In the example report in the WP2 guidelines (an open, asynchronous online process for 5,000 people, on a platform without grouping), every small-group design was marked *BLOCKED*. Before choosing this design, confirm that your platform can create, schedule and re-form groups.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Group formation:** balance demographics and viewpoints within each group. Publish the criteria, because sorting algorithms can be biased too.
+- **Participation-balance dashboards** that show speaking time and alert a human facilitator to domination, silence or polarisation (AI4Deliberation WP4: conversational analytics with Convokit).
+- **Translation and transcription**, so groups can mix languages and abilities (WP4: LibreTranslate, self-hosted and GDPR-compliant; the Whisper/dembrane transcription stack for multilingual audio).
+- **Cross-group synthesis** with links back to the source groups (WP4: Jigsaw Sensemaker for common-ground and difference summaries). The Habermas Machine (Tessler et al. 2024) showed that AI can draft group statements that participants endorse. See *Discussion summarization*.
+
+**Gamification** (cooperative, never competitive)
+
+- **A group progress meter** through the agenda.
+- **Cooperative milestones:** ""All groups have contributed at least one counter-argument"".
+- **An assembly completion meter:** ""All 48 groups have delivered their recommendations"".
+
+## Watch out for
+
+- **Narrow horizons.** Each person only meets the views present in their own group. Pair this with *Discursive stratification*.
+- **Isolated groups.** Without synthesis, the deliberation fragments into hundreds of disconnected conversations.
+- **One giant thread.** Do not let the process collapse into a single discussion where only the most vocal dominate.
+- **Drop-outs.** Over-book groups and merge undersized ones before a session starts.
+- **Leaderboards between groups.** They turn collaboration into competition.
+- **AI-only groups.** Keep human facilitators visible and reachable.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Discursive stratification,"Track which viewpoints each small group is missing and deliberately bring them in, so every participant meets the full range of perspectives, not only those that happened to sign up.","recruitment,deliberation","Plurality,Inclusion,Equality",Protects plurality when an open call over-represents people with time and strong views; keeps rare and marginalised framings in the conversation without giving up small groups.,"Depends on AI classification, which is never neutral; injected arguments and artificial representatives can misrepresent a discourse unless humans review them; not yet tested at scale.",online-platform,"## What it is
+
+Small groups protect depth, but they narrow each participant's horizon: what a person learns depends on who happens to be in their group. An open call makes this worse. People with more time and stronger views sign up more, and in open online spaces a small minority of users produces most of the contributions (Graham and Wright 2014).
+
+Discursive stratification, proposed by Flechtner and Veri (2026), corrects for this. It builds on *discursive representation* (Dryzek and Niemeyer 2008): what matters is not that each viewpoint appears in proportion to its share of the population, but that every relevant **discourse** is present and engaged. A discourse is a recurring frame, value logic or line of argument. The WP2 guidelines call this ""algorithmic stratification that ensures discursive representation"".
+
+## How it works
+
+1. **Map the argument space as it evolves.** Cluster contributions into discourse families (see *Topic clustering*); humans review and name them.
+2. **Track exposure.** Record which discourses each group has, and has not, encountered.
+3. **Set a coverage goal**, e.g. every participant meets each relevant discourse at least once before the final round.
+4. **Inject within groups.** Facilitators, human or AI-assisted, receive a short, curated set of ""missing"" discourse elements for the current topic. Each one is phrased as a question, a counter-consideration or a lived-experience vignette, in the discourse's own words rather than translated into the dominant vocabulary.
+5. **Expose across groups.** Between rounds, each participant reviews a stratified digest that deliberately includes under-represented discourses and answers: ""Which of these considerations most challenges your current ranking, and why?""
+6. **Form groups by discourse as well as by demographics.** If people holding a discourse are very rare, an AI ""artificial representative"" can voice it (Fulay et al. 2025, *The Empty Chair*; Zhu et al. 2025), clearly labelled as AI.
+7. **Report per discourse**, so a minority framing is not averaged away in the synthesis.
+
+## An illustrative example
+
+A city runs an open online process on its climate plan, and 3,000 people sign up. Clustering shows that one argument, that restricting cars hurts shift workers who travel when buses do not run, appears in only 12 contributions, all from three groups. The system flags it as under-exposed. Facilitators in the other groups receive it as a vignette: *""I start work at 5 a.m. There is no bus at that hour.""* The final report lists it as a discourse of its own instead of folding it into ""cost concerns"".
+
+## Why it fits your process
+
+Large, open processes are where this matters most: self-selection skews the room, and the scale makes manual balancing impossible. At *Involve* level, decision-makers need to see that every significant concern was considered, not just the majority view.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Cluster contributions** into discourse families, and monitor argument diversity across groups (WP4: oAMF, the open Argument Mining Framework, for extracting argument structure; Jigsaw Sensemaker for grouping statements).
+- **Translate across languages** before clustering, so a discourse voiced in a minority language is not missed (WP4: LibreTranslate).
+- **Compute coverage** and suggest which discourse to bring into which group next.
+- **Draft questions and vignettes** from real contributions, for a human to check before use.
+- **Artificial representatives** for discourses with too few human holders.
+- **Detect under-represented groups** during recruitment and suggest targeted outreach.
+
+**Gamification**
+
+- **A discourse coverage meter:** ""Every group has now discussed all six perspectives"".
+- **Traceability feedback:** ""Your point about night buses was shared with 40 other groups"". This shows people their contribution mattered.
+- **Mobilisation messages:** ""Your registration helps balance the sample"".
+- **Perspective-taking role cards:** ""Reflect on this as a shift worker would"".
+
+## Watch out for
+
+- **Classification is not neutral.** The clustering decides what counts as a distinct discourse. Have clusters reviewed by people with different views, and publish how they were built.
+- **Forced symmetry.** Giving a rare view equal airtime can make it look more widely held than it is. Say how often it was raised.
+- **Fatigue.** Too many injected counter-arguments tire people out. Inject a few, well chosen.
+- **Artificial representatives** speak for people who are not in the room. Base them on real contributions, label them clearly, and never let them vote.
+- **Privacy.** Political opinions are special-category data under the GDPR. Ask for consent and never show a person's cluster to others.
+- **Untested at scale.** The authors present this as a theoretical design. Pilot it, and evaluate whether it actually widens what participants encounter.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Gamified information tool,"Turn the briefing material into a short, layered learning journey of quizzes, scenarios and trade-off sliders, so everyone starts deliberating on equal footing.",learning,"Inclusion,Reflection,Equality","Lowers the knowledge barrier for an open, mixed audience; people remember more when they actively engage; you can see where participants get stuck.","Costs more to produce than a PDF; badly designed games reward speed over understanding, and fluent AI explanations can sound more certain than the evidence is.",online-platform,"## What it is
+
+People can only reason well about an issue they understand. In an open process, participants arrive with very different levels of knowledge, and a long PDF favours those with the most time and education. A gamified information tool turns the same balanced content into short, interactive modules. This is *learning gamification* (Sailer and Homner 2020): quizzes, role-plays and simple simulations that help people test ideas, explore consequences and remember key points. It is the guidelines' strategy of *scaling inclusion by complexity reduction*.
+
+## How it works
+
+1. **Write a balanced brief first.** Draw on experts and stakeholders from several sides, and have it reviewed before it is gamified. If every source comes from one perspective, plurality disappears.
+2. **Layer it.** Start each topic with a short overview and offer optional ""deep-dive"" sections, so nobody has to read everything.
+3. **Make it multimodal.** Offer each module as text, audio, a 2–3 minute explainer video and an infographic, so people can choose what suits them.
+4. **Add interaction to every module:** a micro-quiz that explains each answer, a scenario challenge (""What would happen if…?""), a trade-off slider that shows consequences, or a role prompt (""Look at this as a local business owner"").
+5. **Include a practice round:** a 10-minute mini deliberation on a low-stakes question, so newcomers try out the rules before the real discussion.
+6. **Track completion gently.** Recommend the core modules before joining a group, without making them a hard gate.
+7. **Keep it open during deliberation**, so groups can come back when a question comes up.
+
+## Why it fits your process
+
+With a large, open call you cannot run an expert briefing for everyone. *Involve* requires that participants understand the alternatives well enough for their concerns to be meaningful. On your own platform, the tool sits in the participant journey and shows you where people drop off.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Plain-language rewriting** and adjustment of the reading level, always reviewed by a human before publication. Within AI4Deliberation this uses LLM pipelines (Claude 4 Sonnet, Mistral Large, LLaMA 3.3 70B) rather than extractive tools.
+- **Translation and text-to-speech** for multilingual and low-literacy participants (WP4: LibreTranslate; the Whisper/dembrane stack for multilingual audio).
+- **An AI tutor** that answers questions using only the vetted brief, cites the passage it used, and offers a simpler explanation when someone is stuck.
+- **Adaptive complexity:** more examples, or skipping ahead, depending on quiz answers.
+- **Bias checks** on expert briefings that flag one-sided framing for the team to fix.
+
+**Gamification**
+
+- **Progress indicators** and milestones across the journey.
+- **Completion certificates** (""Informed participant""). In AI4Deliberation, gamification runs on Chamilo LMS, which provides progress indicators, certificates, scoring and group-level achievements.
+- **Scenario challenges** where a choice visibly changes an outcome.
+- **Explanations instead of scores:** show *why* an answer is right rather than ranking people.
+
+## Watch out for
+
+- **Over-gamification.** Competitive scoring and timers push people through quickly and reduce deep engagement.
+- **Compliance instead of learning.** Badges for finishing modules can reward clicking through. Reward understanding, or nothing.
+- **Gatekeeping.** A hard comprehension test before joining excludes exactly the people you want to include.
+- **Path dependence.** A fixed sequence decides what people see first. Let them choose their order where possible.
+- **False certainty.** AI explanations sound fluent even when the evidence is contested. Flag contested points, show divergent expert views side by side, and end modules with ""open questions"".
+- **Hidden persuasion.** No quiz should imply that one policy option is ""correct"". Test the material on people who disagree with each other.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Discussion summarization,"Condense what hundreds of groups and thousands of comments said into short, source-linked summaries that keep disagreement visible, which participants can verify and decision-makers can actually read.","deliberation,decision","Plurality,Reflection,Inclusion",Makes large volumes of input usable; connects groups to each other; gives decision-makers a traceable record of what was considered and shows participants their input mattered.,"Summaries can flatten minority views, misstate what was said, or sound more settled than the discussion was; they need human review and participant validation.",online-platform,"## What it is
+
+A large online deliberation produces far more text than anyone can read. Discussion summarization condenses it, at several levels, into short statements of what was argued, where people agreed and where they did not. The aim is not to replace the discussion but to let groups see each other's reasoning and let decision-makers see the whole picture. The Habermas Machine (Tessler et al. 2024) showed that AI can draft group statements that participants endorse.
+
+Summarization is never a neutral operation. It compresses, selects and abstracts, and it tends to favour arguments that are frequent, clearly worded or central, while losing nuance, ambivalence and lived experience.
+
+## How it works
+
+1. **Plan the summary moments:** each group at the end of each round, all groups after each round, and the final report.
+2. **Use a fixed structure that keeps disagreement visible.** For each theme: main agreement, alternative positions, open questions, and minority views.
+3. **Label perspectives.** Note which value frames or standpoints each point reflects (efficiency, justice, risk, lived experience).
+4. **Link every sentence** to the contributions it is based on, and let readers expand from the summary down to verbatim quotes.
+5. **Human review.** A facilitator checks every draft against its sources before it is shared.
+6. **Validate with participants.** Ask each group: ""Does this summary capture your reasoning?"" Give slower groups the same time to respond, and offer audio and translated versions.
+7. **Publish in several formats:** a report for policymakers, a short visual brief for the media, and a plain-language ""citizen summary"", each linking to the full record.
+
+## An illustrative example
+
+Here is what one theme in a cross-group summary could look like:
+
+- **Main agreement (31 of 40 groups):** night-time public transport must improve before car restrictions start.
+- **Alternative 1 (6 groups):** start restrictions now and use the revenue to fund night buses.
+- **Alternative 2 (3 groups):** exempt shift workers instead of delaying.
+- **Open question:** who pays for the night buses?
+- **Minority view:** restrictions will push small shops out of the centre (raised in 2 groups).
+
+## Why it fits your process
+
+*Involve* means you must be able to show how participants' concerns were considered, and a traceable summary is that evidence. At large scale, this layer is what turns many conversations into one process. In an open process it also brings late joiners up to date.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Draft summaries** with large language models, structured as above. AI4Deliberation uses LLM pipelines (Claude 4 Sonnet, Mistral Large, LLaMA 3.3 70B) rather than extractive tools.
+- **Identify distinct reasoning strands** and points of convergence and divergence across groups (WP4: Jigsaw Sensemaker for common-ground and difference summaries; oAMF for structured argument graphs).
+- **Periodic in-session summaries** that surface emerging questions while the discussion is still running.
+- **Provenance:** every statement links back to its sources.
+- **Format translation:** turn one validated summary into the report, brief and citizen summary, in every language needed (WP4: LibreTranslate).
+
+**Gamification**
+
+- **Validation as a group milestone:** ""Your group has confirmed its summary"".
+- **An assembly completion meter:** ""All 48 groups have delivered their recommendations"".
+- **Contribution feedback:** ""Your argument was included in your group's summary and in the final report"". This makes participation feel consequential.
+- **Certificates:** ""Member of the 2026 Citizens' Assembly on X"" (issued via Chamilo LMS in AI4Deliberation).
+
+## Watch out for
+
+- **False certainty.** Fluent AI text makes a discussion look more settled than it was. Keep ""points of contention"" and ""open questions"" in every summary.
+- **Lost minorities.** Keep a mandatory minority-views section and never produce a single ""average opinion"".
+- **Fabrication.** AI can state things nobody said. Require source links and human review.
+- **Narrow framing.** If summaries only use one frame (e.g. cost), other kinds of reasons stop counting. Present several frames.
+- **Bureaucratic rewriting.** Do not let communication teams turn citizens' words into official language.
+- **Silence afterwards.** Publish a feedback dashboard showing each recommendation as ""adopted"", ""modified"" or ""not taken up, with reason given"".
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Automated moderation,"Use software to keep online groups on schedule, balanced and civil, so a small team of human facilitators can support many more groups than they could alone.",deliberation,"Equality,Authenticity,Inclusion",Makes hundreds of parallel groups affordable; applies the same rules consistently in every group; frees human facilitators to step in where they are needed most.,"Less empathetic than a person; classifiers make mistakes, especially with dialects and minority language; opaque or over-eager moderation erodes trust.",online-platform,"## What it is
+
+Small groups need facilitation, but a large process may need hundreds of facilitators at the same time. The WP2 guidelines recommend *professional facilitation with minimal automated facilitation*: software takes over the routine parts so that humans can concentrate on judgement. Automated moderation covers two jobs:
+
+- **Process moderation:** the system runs the agenda, keeps time, manages the speaking queue and invites quieter members in. Platforms such as the Stanford Online Deliberation Platform have run video deliberations in which small groups are guided by an automated moderator.
+- **Content moderation:** the system flags abusive or toxic language for a human to review (AI4Deliberation WP4: Detoxify).
+
+## How it works
+
+1. **Agree the ground rules** in orientation, ideally with participants helping to write them, and show them in every group room.
+2. **Configure the process:** agenda items with timers, a speaking queue, and limits on turns.
+3. **Give the group visual turn-taking cues**, such as a shared speaking-time meter, so the group can balance itself.
+4. **Flag, don't delete.** Toxicity alerts go to a human moderator, who decides what to do.
+5. **Alert on imbalance.** Notify a roaming human when one person dominates or someone has not spoken.
+6. **Escalation path.** Humans are on call to join any group, and participants can ask for a human with one click.
+7. **Log every action** the system takes, so decisions can be reviewed and explained.
+
+## Draw the line between AI and humans
+
+The guidelines split tasks by how sensitive they are:
+
+- **AI can safely handle** logistics, timing, queues and formatting.
+- **Humans keep** interpretation, tone, and ethics: what to remove, how to respond to conflict, when a rule should bend.
+
+A timer has little authority and low risk. A system that decides on its own which posts disappear replaces a human role *and* can be biased. That is the highest-risk combination, and it should never run unsupervised.
+
+## Why it fits your process
+
+A large online process cannot staff a professional facilitator in every group, but the groups still need structure to stay deliberative. Open processes are also prone to *super-participation*, where a small minority produces a large share of the contributions (Graham and Wright 2014), so consistent rules about turn-taking matter.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Imbalance detection:** speaking time and turn-taking per person, shown to facilitators (WP4: conversational analytics with Convokit).
+- **Toxicity and harassment detection**, routed to humans (WP4: Detoxify).
+- **Norm prompts:** ""We haven't heard from everyone yet. Would anyone who hasn't spoken like to add something?"", in text and audio.
+- **Off-topic detection**, with a gentle prompt back to the agenda.
+- **Catch-up summaries** for latecomers, and live translation (WP4: LibreTranslate) and transcription (WP4: Whisper/dembrane stack).
+
+**Gamification**
+
+- **Fairness indicators** that show the group how evenly the conversation is shared.
+- **A ground-rules commitment** at the start, like a team pledge.
+- **Cooperative milestones:** ""Everyone has spoken this round"".
+- **Cooperation badges** for constructive behaviour, such as introducing a *new* argument or responding to the other side, rather than for volume.
+
+## Watch out for
+
+- **Over-moderation.** Aggressive filters silence legitimate anger and disagreement.
+- **Biased classifiers.** Toxicity models are known to over-flag some dialects and identity terms. Never let them remove content automatically.
+- **Behavioural steering.** Constant nudges make the system, not the group, decide how the conversation goes. Nudge rarely.
+- **Mechanical equality.** Identical speaking time for everyone ignores that some people need more time to make their point. Aim for fair, not identical.
+- **Norm capture.** If the loudest voices write the ground rules, the rules may protect them. Facilitate rule-setting.
+- **Opaque steering.** Publish what the system does and why, and tell participants when AI is involved.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Argument mapping,"Lay out the claims, evidence and counter-arguments as a visual map, so participants see the structure of the debate instead of an endless thread.","learning,deliberation","Reflection,Plurality",Removes repetition; shows at a glance what has been argued and what is missing; gives decision-makers a complete picture of the considerations raised.,"Has a learning curve; large maps can overwhelm; the map's structure can shape how people think, and personal stories do not fit neatly into claim-and-evidence boxes.",online-platform,"## What it is
+
+In a large discussion, the same points are made hundreds of times. Flat comment streams without threading inhibit real exchange (Black 2011), and the debate fragments into what Klein (2012) calls *balkanisation*: isolated clusters of argument that never meet. An argument map arranges contributions as a tree or network: the issue, the options, and the claims for and against each option, with evidence and rebuttals attached to the claims they answer. Every argument appears once, and gaps become visible (""no one has answered this objection yet"").
+
+## How it works
+
+1. **Seed the map** with the main arguments from the information brief, pro and con for each option.
+2. **Contribute to the map, not to a thread.** Participants attach a new point to an existing node as a pro, a con, evidence, a question, an alternative, or a personal experience.
+3. **Curate.** Moderators, helped by AI, merge duplicates and fix misplaced nodes, and authors can correct where their point was placed.
+4. **Use it in groups.** Each small group takes a branch to examine in depth, then adds what it concluded.
+5. **Set collective goals** for the map as a whole (see below).
+6. **Publish the map as a ""reason map""** next to the written synthesis, showing how participants weighed the trade-offs, not only what they concluded.
+
+## Why it fits your process
+
+With hundreds or thousands of participants, a map turns repetition into structure and gives late joiners a quick way to see what has already been said. At *Involve* level, it shows decision-makers every consideration that was raised, not just the most frequent ones. On your own platform, the map can be the main workspace or a view of the discussion that sits alongside it.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Argument extraction:** pull claims and their relations out of free text, so people can write naturally and still feed the map (AI4Deliberation WP4: oAMF, the open Argument Mining Framework, which produces structured argument graphs).
+- **Duplicate detection** and merge suggestions.
+- **Gap detection:** highlight claims with no evidence or no response, and options that only have arguments on one side.
+- **Plain-language branch summaries** for people who don't want to read the whole map.
+- **Issue mapping** at the problem-definition stage, to lay out how different people frame the question before arguing about answers.
+
+**Gamification**
+
+- **Reward novelty, not volume:** a badge for adding the *first* evidence to a claim.
+- **Bridging recognition** for answering an argument from the other side.
+- **""Unexplored branch"" invitations** that point people to parts of the map with no responses yet.
+- **A collective completeness meter:** ""Every option now has at least three pros and three cons"".
+
+## Watch out for
+
+- **Cognitive overload.** Big maps intimidate. Show one branch at a time, and for the final synthesis the guidelines prefer short, clear statements over complex maps.
+- **Lost context.** Extracting a claim from a long post can strip the reasoning around it. Always link nodes to the original text.
+- **Misreading the picture.** A dense branch looks important, but density only shows how much was said. Do not read the shape of the map as a vote.
+- **Forced structure.** Pro/con framing can polarise. Allow questions and alternatives.
+- **Stories don't fit boxes.** Personal testimony is valuable but hard to map, so give experiences their own node type rather than forcing them into claims.
+- **Strategic badge-hunting.** If ""bridging"" is rewarded, some people will fake it. Have badges confirmed by the people being answered.
+- **Learning curve.** Include a two-minute tutorial in orientation.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Topic clustering,"Group thousands of open contributions into themes automatically, so organisers and participants can see what people are talking about, and what is missing.","consultation,deliberation","Plurality,Inclusion",Makes large volumes of open input navigable within minutes; reveals small but distinct themes; sets agendas for small groups and drives discursive stratification.,Cluster size is easily mistaken for importance; labels frame the debate; clustering can quietly narrow the range of reasons; coordinated campaigns can inflate a theme.,online-platform,"## What it is
+
+Topic clustering automatically groups contributions that talk about the same thing. Each text is turned into a numerical representation (an *embedding*), similar texts are grouped, and each group gets a label that a human reviews. A related technique, *opinion clustering*, groups *people* by how they vote on short statements. Pol.is, used in Taiwan's vTaiwan process, is the best-known example.
+
+Clustering is also the engine behind *Discursive stratification*: it is how the system knows which discourses each group is missing.
+
+## A worked example from the guidelines
+
+The research team behind the WP2 guidelines used exactly this method to derive the stages of deliberative processes from real cases (Appendix A):
+
+1. They extracted **314 unique stage descriptions** from Participedia cases and cleaned them.
+2. They turned each description into an embedding with a sentence-transformer model (Qwen3-Embedding).
+3. They grouped them with hierarchical clustering, testing several cut-off thresholds to see how the number of clusters changed.
+4. They **named each cluster after its most central item** (its *medoid*) rather than inventing a label.
+5. They checked robustness against other algorithms (KMeans, spectral clustering) using silhouette scores.
+
+The code is public: [github.com/mooorice/participedia_clustering](https://github.com/mooorice/participedia_clustering). The same pipeline works on participants' contributions, and naming clusters by their medoid keeps the labels in participants' own words.
+
+## How it works in a process
+
+1. **Collect open input:** answers to open questions, proposals, or short statements.
+2. **Cluster at regular intervals**, for example daily during an open phase.
+3. **Review with humans.** Analysts rename, merge or split clusters and read a sample of each one.
+4. **Put the clusters to work:** set the agenda for small groups, let participants join a group on a theme they care about, and spot topics nobody has raised.
+5. **Challenge the framing.** If the authorities set the question, cluster how participants *reframe* it and show those alternative framings as an issue map.
+6. **Publish a theme overview** with representative quotes and counts, and link each theme to its contributions.
+
+## Why it fits your process
+
+An open call to a large audience produces more input than any team can read and code by hand. Clustering lets you respond while the process is running, not months later. At *Involve* level, a public theme overview shows people that their input was registered and grouped fairly.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Embedding-based clustering**, including across languages (WP4: LibreTranslate to bring contributions into one language first).
+- **Common-ground and difference summaries** per theme (WP4: Jigsaw Sensemaker).
+- **Draft labels and summaries** per cluster, reviewed by a human, or medoid names instead.
+- **Trends over time:** which themes are growing, shrinking or new.
+- **Small-cluster detection** that surfaces rare but distinct themes rather than merging them away.
+- **Campaign detection** that flags bursts of near-identical contributions.
+
+**Gamification**
+
+- **An interactive theme explorer** where participants see where their own contribution landed.
+- **Framing milestones:** ""Participants have proposed five different ways to frame this question"".
+- **""Theme quests""** that invite contributions to under-discussed themes.
+- **Collective goals:** ""Every theme has at least 10 contributions from 3 different regions"".
+
+## Watch out for
+
+- **Size is not importance.** A theme raised by few people may matter most. Never rank themes by count alone.
+- **Frame convergence.** Algorithms group by similarity and frequency, which can quietly favour mainstream, technical arguments over moral or experiential ones. Present several frames side by side.
+- **False consensus.** A visualisation of ""agreement"" can make a split look settled. Show the disagreements too.
+- **Lost context.** A short excerpt in a cluster can mean something different in the original post. Link to it.
+- **Mobilisation.** In open processes, organised groups can flood a theme. Detect bursts and report them transparently rather than deleting them.
+- **Over-automation.** Always read a sample of each cluster before publishing it.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Gamified group-building,"Use short, playful activities at the start so strangers in online groups build trust and get comfortable speaking before the difficult discussion begins.",deliberation,"Authenticity,Equality,Inclusion",Builds the trust that online anonymity erodes; lowers the barrier to speaking for quieter participants; reduces drop-out between sessions.,"Takes session time; playful activities can feel trivial, forced or culturally awkward if poorly chosen, and AI-led warm-ups can feel artificial.",online-platform,"## What it is
+
+Before people can deliberate, they need enough trust, cohesion and confidence to speak. Face-to-face, this happens naturally over coffee. Online, among strangers, it does not. In small, stable groups people learn each other's communication styles, so disagreement is less likely to be misread as hostility, and admitting uncertainty or changing one's mind feels safe. When people stay anonymous usernames, those signals never build up and discussion turns into defensive positioning (Flechtner and Veri 2026).
+
+Gamified group-building uses *cooperative gamification*, such as icebreakers, shared challenges and group achievements, to build that social foundation on purpose. The guidelines call it *social scaffolding* for settings with no physical co-presence.
+
+## How it works
+
+1. **Keep groups stable** across sessions (5–25 people), so names, faces or avatars become familiar.
+2. **Let people introduce themselves in their own format:** a short intro video, a voice note, a photo with an avatar, or plain text.
+3. **Open the first session with 15–30 minutes of group-building:** low-threshold introductions linked to the issue, then a short cooperative challenge, such as agreeing on ground rules, choosing a group name, or solving a quick puzzle about the topic together.
+4. **Give the group an identity:** a name, an avatar, and its own progress bar.
+5. **Assign rotating roles** (timekeeper, note-taker, devil's advocate) so everyone has a defined way to contribute, and use role prompts such as ""Deliberate as a local policymaker"".
+6. **Check in briefly** at the start of later sessions.
+
+If your process is fully asynchronous, trust-building in small groups is fragile. Add at least one short live session or video introductions.
+
+## Why it fits your process
+
+Online groups formed from an open call are strangers with no shared context. *Involve* usually means several sessions, and people return to groups they feel part of. At large scale, a light, repeatable script is what makes group-building possible in hundreds of groups at once.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Prompted introductions:** an AI facilitator runs the warm-up in each group with inclusive, low-threshold prompts.
+- **Topic-aware icebreakers** generated for your issue and checked by the team.
+- **Gentle inclusion:** notice who hasn't introduced themselves yet and invite them in.
+- **Diverse matching** of group members, and **translation** so mixed-language groups can still connect (WP4: LibreTranslate).
+
+**Gamification**
+
+- **Group achievements:** ""Your group agreed its ground rules"", ""Everyone introduced themselves"".
+- **Shared progress bars** per group, plus an assembly-wide meter of groups that have finished group-building (Chamilo LMS supports group-level achievements in AI4Deliberation).
+- **Role cards** that give quieter people an easy way in.
+
+## Watch out for
+
+- **Artificial sociality.** A bot cheerfully running introductions can feel hollow. Keep a human facilitator present for at least the first session.
+- **Artificial intimacy.** Trust exercises that push people to disclose too much feel manipulative. Keep them light and optional.
+- **Social exclusion.** Icebreakers that assume a camera, fast typing or shared cultural references leave people out. Offer several formats.
+- **Norm capture.** When groups write their own rules, the most confident members can set them. Facilitate the process.
+- **Trivialising.** Keep activities short and connected to the issue; this is preparation, not entertainment.
+- **Competition.** Do not rank groups; it undermines the trust you are trying to build.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."
+large,involve,online,self-selection,Reflection chatbot,"A chatbot that checks in with each participant between sessions, helping them notice how their views changed and put their reasoning into words, without telling them what to think.","deliberation,learning","Reflection,Authenticity",Gives every participant a structured moment of reflection at no extra staff cost; helps people put arguments into words; shows how views developed across the process.,Risk of the bot steering people or doing their thinking for them; reflections are sensitive data; some participants distrust or dislike talking to a bot.,online-platform,"## What it is
+
+Reflection is what separates deliberation from ordinary debate: after an exchange, people pause to consider what has changed in their understanding. At scale this does not happen by itself. Under time pressure and information overload, spontaneous reflection disappears, so it has to be built into the process. A reflection chatbot gives every participant a short, structured check-in, typically between sessions. It can also help people put their arguments into clear words and explain unfamiliar terms.
+
+## How it works
+
+1. **Capture a baseline** at sign-up: the participant's initial view and their main reason for it.
+2. **Build in a rhythm of reflection:** after each session, a 3–5 minute check-in, before any synthesis or vote.
+3. **Compare, don't tell.** The bot contrasts the participant's starting position with the reasoning in their group (the example above is taken from the WP2 guidelines).
+4. **Ask for justification:** ""Why did you choose this?"", ""What would change your mind?""
+5. **Offer reflection in several formats:** typed, spoken, or by moving a slider on a simple visual.
+6. **Offer a reflection note.** The participant can share an anonymous, edited version with their group.
+7. **Aggregate the notes** across groups into a collective map, updated each round, showing learning, uncertainty and changing priorities.
+
+## Choose the bot's role carefully
+
+The guidelines list several reflection bots, each with its own risk:
+
+- **A questioning bot** (as above) only asks. This keeps the thinking with the participant and is the lowest-risk option.
+- **A devil's advocate bot** argues the other side. It is useful against premature agreement, but people may let it do the critical thinking for them.
+- **A view-evolution summary** tells participants how their view changed. It is convenient, but it carries the authority of a machine verdict about their own mind.
+- **An argument-formulation helper** turns rough thoughts into clear arguments. It helps people who write less easily, but may replace their words with its own.
+- **A bot that speaks for non-human interests**, such as future generations or nature, can widen climate or environmental debates. It projects its designers' values, so it must be labelled as such.
+
+## Why it fits your process
+
+In a large online process, facilitators cannot check in with each participant individually. People who sign up through an open call often arrive with firm views, and structured reflection helps them engage with the other side. At *Involve* level, reflection notes are also valuable evidence of what participants actually thought and why.
+
+## How AI and gamification can help
+
+**AI**
+
+- **Personalised prompts** built from the participant's baseline and the group summary, using AI4Deliberation's LLM pipelines (Claude 4 Sonnet, Mistral Large, LLaMA 3.3 70B).
+- **Before/after comparisons** of a participant's own statements, shown side by side.
+- **Jargon explanations** grounded in the vetted information brief.
+- **Voice mode** for participants who prefer speaking to writing (WP4: Whisper/dembrane transcription stack).
+- **Aggregation** of reflection notes into a collective map.
+
+**Gamification** (reflective, not competitive)
+
+- **Reflection checkpoints** between deliberation steps.
+- **""Your view vs. group view"" comparison cards** after each session.
+- **A personal dashboard** showing how one's position evolved, with short quotes from one's own reflections.
+- **Perspective-taking prompts:** ""Reflect on this from the point of view of another participant"".
+
+## Watch out for
+
+- **Steering.** The bot must stay neutral. Prompts that push ""common good"" framing or invite emotional storytelling shape *what* people think, not just *whether* they reflect. Test prompts with people from different sides.
+- **Doing the thinking for them.** The more the bot summarises or argues, the less the participant reflects. Default to questions.
+- **Ritual reflection.** A check-in that is identical every time becomes a box to tick. Vary it and keep it short.
+- **Fatigue.** Constant ""consider the other side"" prompts wear people out.
+- **Privacy.** Reflections are personal. Keep them private by default and share only what the participant chooses.
+- **Disclosure.** Make it clear that this is a bot, and offer a human contact. For low-tech settings, a simple written self-reflection sheet does the same job without AI.
+
+**Sources:** Flechtner and Veri (2026), *Upscaling Deliberation Under Constraint*; AI4Deliberation WP2, *Deliberative process guidelines* (2026)."

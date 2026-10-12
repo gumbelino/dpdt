@@ -137,6 +137,7 @@ npm run preview         # serve production build locally
 npm run test            # vitest — covers the matching engine
 npm run appwrite:setup  # provision database, tables, indexes, permissions (idempotent)
 npm run appwrite:seed   # import recommendations.csv + parameters.json (--force to replace)
+npm run appwrite:seed -- --append --only=recommendations   # add only CSV recommendations not yet in Appwrite
 npm run appwrite:add-editor <email>   # create the first editor (also tops up an existing one with the owner role)
 npm run appwrite:test-email <email>   # send one real email through the project's SMTP (see docs/smtp.md)
 ```

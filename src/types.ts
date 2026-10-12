@@ -167,4 +167,6 @@ export interface MatchedRecommendation {
   row: RecommendationRow;
   /** Human-readable attribution, e.g. "small (size)" */
   matchedOn: string;
+  /** Fit to the user's ranked priorities; results are sorted by it, highest first. */
+  score: number;
 }

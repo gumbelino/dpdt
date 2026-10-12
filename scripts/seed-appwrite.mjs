@@ -7,10 +7,12 @@
  * Safe to re-run: skips tables that already contain rows unless --force is
  * passed, which deletes existing rows first. Restrict --force to specific
  * tables with --only, so re-seeding the vocabulary never touches curated
- * recommendations.
+ * recommendations. --append adds only the CSV recommendations whose name is not
+ * already in Appwrite, leaving every existing row untouched.
  *
  *   node scripts/seed-appwrite.mjs
  *   node scripts/seed-appwrite.mjs --force --only=dimensions,parameters,questions
+ *   node scripts/seed-appwrite.mjs --append --only=recommendations
  */
 
 import { readFileSync } from "node:fs";
@@ -26,6 +28,12 @@ const projectId = process.env.APPWRITE_PROJECT_ID;
 const apiKey = process.env.APPWRITE_API_KEY;
 const databaseId = process.env.APPWRITE_DATABASE_ID ?? "delibero";
 const force = process.argv.includes("--force");
+const append = process.argv.includes("--append");
+
+if (force && append) {
+  console.error("--force and --append are mutually exclusive.");
+  process.exit(1);
+}
 
 /** Tables to touch this run; empty means all of them. */
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
@@ -45,6 +53,34 @@ const REC_FIELDS = [
   "description", "stage", "principles", "pros", "cons", "body",
 ];
 
+/**
+ * Any other CSV column is a dimension without a column of its own (e.g. one an
+ * admin created, as exported from /admin), so it goes into the JSON `tags`
+ * blob — mirroring src/lib/repo/recommendations.ts.
+ */
+function tagsFor(row) {
+  const tags = {};
+  for (const [key, raw] of Object.entries(row)) {
+    const value = String(raw ?? "").trim();
+    if (REC_FIELDS.includes(key) || !value || value === "any") continue;
+    tags[key] = value;
+  }
+  return Object.keys(tags).length > 0 ? JSON.stringify(tags) : "";
+}
+
+async function existingNames(tableId) {
+  const names = new Set();
+  let cursor;
+  for (;;) {
+    const queries = [Query.limit(100)];
+    if (cursor) queries.push(Query.cursorAfter(cursor));
+    const res = await tablesDB.listRows({ databaseId, tableId, queries });
+    for (const row of res.rows) names.add(String(row.name ?? "").trim());
+    if (res.rows.length < 100) return names;
+    cursor = res.rows[res.rows.length - 1].$id;
+  }
+}
+
 async function rowCount(tableId) {
   const res = await tablesDB.listRows({ databaseId, tableId, queries: [Query.limit(1)] });
   return res.total;
@@ -60,14 +96,18 @@ async function clearTable(tableId) {
   }
 }
 
-/** Returns false if the table is excluded, or already has data without --force. */
-async function prepare(tableId) {
+/**
+ * Returns false if the table is excluded, or already has data without --force
+ * (or, for tables that support it, --append).
+ */
+async function prepare(tableId, { canAppend = false } = {}) {
   if (!selected(tableId)) {
     console.log(`  ~ ${tableId} not selected by --only — skipping`);
     return false;
   }
   const existing = await rowCount(tableId);
   if (existing === 0) return true;
+  if (append && canAppend) return true;
   if (!force) {
     console.log(`  ! ${tableId} already has ${existing} rows — skipping (use --force to replace)`);
     return false;
@@ -79,7 +119,7 @@ async function prepare(tableId) {
 
 async function seedRecommendations() {
   console.log('Table "recommendations"');
-  if (!(await prepare("recommendations"))) return;
+  if (!(await prepare("recommendations", { canAppend: true }))) return;
 
   const csv = readFileSync("public/data/recommendations.csv", "utf8");
   const parsed = Papa.parse(csv, {
@@ -87,11 +127,14 @@ async function seedRecommendations() {
     skipEmptyLines: true,
     transformHeader: (h) => h.trim(),
   });
-  const rows = parsed.data.filter((r) => r.name?.trim());
+  const skip = append ? await existingNames("recommendations") : new Set();
+  const rows = parsed.data.filter((r) => r.name?.trim() && !skip.has(r.name.trim()));
+  if (skip.size > 0) console.log(`  ~ ${skip.size} existing recommendations kept as they are`);
 
   for (const r of rows) {
     const data = {};
     for (const f of REC_FIELDS) data[f] = String(r[f] ?? "").trim();
+    data.tags = tagsFor(r);
     await tablesDB.createRow({
       databaseId,
       tableId: "recommendations",

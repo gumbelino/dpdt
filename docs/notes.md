@@ -1,5 +1,9 @@
 # Notes
 
+## 2026.10.12 Meeting with FV
+
+- keep alive ping is not working
+
 ## 2026.08.12 Meeting with FV
 
 agenda

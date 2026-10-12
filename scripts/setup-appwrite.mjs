@@ -256,34 +256,6 @@ const TABLES = [
       { key: "idx_status", type: TablesDBIndexType.Key, columns: ["status"] },
     ],
   },
-  {
-    id: "keepalive",
-    name: "Keepalive",
-    // Written to every few days by .github/workflows/appwrite-keepalive.yml.
-    // Appwrite pauses a free-tier project after 7 days with no development
-    // activity, and only a *write* counts — so a scheduled job creates a row
-    // here and prunes rows older than 30 days.
-    //
-    // Nothing in the app reads this table; it exists purely to keep the
-    // project awake. No public access at all: the workflow authenticates with
-    // a server API key, which bypasses table permissions entirely.
-    permissions: [
-      Permission.read(Role.team(EDITORS_TEAM_ID)),
-      Permission.update(Role.team(EDITORS_TEAM_ID)),
-      Permission.delete(Role.team(EDITORS_TEAM_ID)),
-    ],
-    columns: [
-      // Who wrote the row: "github-actions" for the scheduled job, so a manual
-      // row created while debugging is distinguishable.
-      { key: "source", type: "string", size: 64, required: true },
-      // ISO timestamp, duplicated from $createdAt so the row is legible in the
-      // console without expanding system fields.
-      { key: "timestamp", type: "string", size: 64, required: false },
-      // GitHub Actions run id, to trace a row back to the run that made it.
-      { key: "runId", type: "string", size: 64, required: false },
-    ],
-    indexes: [{ key: "idx_source", type: TablesDBIndexType.Key, columns: ["source"] }],
-  },
 ];
 
 /**
